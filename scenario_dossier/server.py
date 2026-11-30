@@ -12,8 +12,9 @@ from werkzeug.middleware.proxy_fix import ProxyFix
 from .web import create_app
 
 
-def _number(name: str, default: int) -> int:
-    value = os.environ.get(name, '').strip()
+def _number(name: str, default: int, environ: dict[str, str] | None = None) -> int:
+    environ = os.environ if environ is None else environ
+    value = environ.get(name, '').strip()
     if not value:
         return default
     try:
@@ -35,19 +36,28 @@ def production_app(environ: dict[str, str] | None = None):
     return app
 
 
+def serve_options(app, environ: dict[str, str] | None = None) -> dict:
+    """Instellingen voor Waitress."""
+    environ = os.environ if environ is None else environ
+    options = {
+        'host': environ.get('SCENARIO_HOST', '127.0.0.1'),
+        'port': _number('SCENARIO_PORT', 8080, environ),
+        'threads': _number('SCENARIO_THREADS', 8, environ),
+        'max_request_body_size': app.config['MAX_CONTENT_LENGTH'] + 1_000_000,
+        'ident': 'ScenarioDossier',
+    }
+    if int(environ.get('SCENARIO_PROXY_HOPS') or 0):
+        # Waitress gooit X-Forwarded-headers standaard weg. Achter de reverse proxy leest ProxyFix ze uit.
+        options['clear_untrusted_proxy_headers'] = False
+    return options
+
+
 def main() -> None:
     from waitress import serve
 
     app = production_app()
     # Eén proces met meerdere threads: inlogsessies en exportvoortgang staan in het geheugen van dit proces.
-    serve(
-        app,
-        host=os.environ.get('SCENARIO_HOST', '127.0.0.1'),
-        port=_number('SCENARIO_PORT', 8080),
-        threads=_number('SCENARIO_THREADS', 8),
-        max_request_body_size=app.config['MAX_CONTENT_LENGTH'] + 1_000_000,
-        ident='ScenarioDossier',
-    )
+    serve(app, **serve_options(app))
 
 
 if __name__ == '__main__':

@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 from flask import request
 
-from scenario_dossier.server import production_app
+from scenario_dossier.server import production_app, serve_options
 from scenario_dossier.services.file_service import FileService
 from scenario_dossier.web import create_app
 
@@ -102,6 +102,12 @@ class ProductionServerTests(unittest.TestCase):
             plain = production_app({'SCENARIO_SECRET_KEY': 'vast'})
         plain.add_url_rule('/_scheme', 'scheme', lambda: request.scheme)
         self.assertEqual(plain.test_client().get('/_scheme', headers=headers).text, 'http')
+
+    def test_waitress_passes_proxy_headers_through_behind_a_proxy(self):
+        environ = {'SCENARIO_SECRET_KEY': 'vast', 'SCENARIO_PROXY_HOPS': '1'}
+        app = production_app(environ)
+        self.assertIs(serve_options(app, environ)['clear_untrusted_proxy_headers'], False)
+        self.assertNotIn('clear_untrusted_proxy_headers', serve_options(app, {'SCENARIO_SECRET_KEY': 'vast'}))
 
     def test_waitress_is_a_declared_dependency(self):
         requirements = (Path(__file__).parents[1] / 'requirements.txt').read_text()
