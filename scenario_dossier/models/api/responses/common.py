@@ -6,7 +6,10 @@ from ..base import JsonModel
 
 @dataclass(frozen=True)
 class ErrorResponse(JsonModel):
+    """Een leesbare melding met een foutcode die een gebruiker kan doorgeven."""
+
     error: str
+    code: str = ''
 
 
 @dataclass(frozen=True)

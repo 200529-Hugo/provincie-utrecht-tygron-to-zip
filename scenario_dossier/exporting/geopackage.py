@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 import struct
 from contextlib import closing
@@ -13,6 +14,15 @@ from pyproj import CRS
 
 from ..coordinates import EXPORT_CRS, WGS84, reproject_geometry
 from .data import COMPONENTS, geometry, properties, _simple
+from .styles import STYLED_COMPONENTS, vector_style
+
+# Deze onderdelen zijn altijd een kaartlaag, ook als geen enkel record een locatie heeft.
+SPATIAL_COMPONENTS = ("measures", "alerts")
+BASE_COLUMNS = ("item_id", "name", "status", "value", "unit", "description", "source_json")
+# Alleen sleutels die altijd in een vaste kolom staan. Terugvalsleutels zoals severity krijgen een eigen kolom.
+MAPPED_KEYS = {"id", "name", "status", "value", "unit", "description", "geometry", "bbox", "crs"}
+RESERVED_COLUMNS = {"fid", "geom", *BASE_COLUMNS}
+MAX_ATTRIBUTE_COLUMNS = 60
 
 
 def _wkb(geom: dict[str, Any]) -> bytes:
@@ -99,8 +109,8 @@ def _write_geopackage(con: sqlite3.Connection, data: dict, export_crs: str) -> N
 
     for name in COMPONENTS:
         items = data.get(name, [])
-        spatial = any(geometry(i) for i in items)
-
+        spatial = name in SPATIAL_COMPONENTS or any(geometry(i) for i in items)
+        extra = _attribute_columns([properties(item) for item in items])
 
         columns = [
             "fid INTEGER PRIMARY KEY AUTOINCREMENT",
@@ -111,7 +121,7 @@ def _write_geopackage(con: sqlite3.Connection, data: dict, export_crs: str) -> N
             "unit TEXT",
             "description TEXT",
             "source_json TEXT"
-        ]
+        ] + [f'"{column}" {sql_type}' for _, column, sql_type in extra]
         if spatial:
             columns.append("geom BLOB")
         con.execute(f'CREATE TABLE "{name}" ({", ".join(columns)})')
@@ -126,6 +136,7 @@ def _write_geopackage(con: sqlite3.Connection, data: dict, export_crs: str) -> N
             )
 
 
+        names = list(BASE_COLUMNS) + [f'"{column}"' for _, column, _ in extra]
         for item in items:
             p = properties(item)
             vals = (
@@ -136,16 +147,70 @@ def _write_geopackage(con: sqlite3.Connection, data: dict, export_crs: str) -> N
                 str(p.get("unit", "")),
                 str(p.get("description", p.get("warnings", ""))),
                 json.dumps(p, ensure_ascii=False, separators=(",", ":"))
-            )
+            ) + tuple(_column_value(p.get(key)) for key, _, _ in extra)
+            row_names = names
             if spatial:
                 geom = geometry(item)
-                blob = _gpkg_geometry(reproject_geometry(geom, WGS84, export_crs), srs_id) if geom else None
-                con.execute(
-                    f'INSERT INTO "{name}"(item_id,name,status,value,unit,description,source_json,geom) VALUES (?,?,?,?,?,?,?,?)',
-                    vals + (blob,)
-                )
-            else:
-                con.execute(
-                    f'INSERT INTO "{name}"(item_id,name,status,value,unit,description,source_json) VALUES (?,?,?,?,?,?,?)',
-                    vals
-                )
+                vals += (_gpkg_geometry(reproject_geometry(geom, WGS84, export_crs), srs_id) if geom else None,)
+                row_names = names + ["geom"]
+            con.execute(
+                f'INSERT INTO "{name}"({",".join(row_names)}) VALUES ({",".join("?" * len(row_names))})', vals
+            )
+
+    _write_layer_styles(con)
+
+
+def _attribute_columns(items: list[dict[str, Any]]) -> list[tuple[str, str, str]]:
+    """Kies extra kolommen voor Tygron-eigenschappen die nog geen vaste kolom hebben.
+
+    Geeft per eigenschap de bronsleutel, de kolomnaam en het SQLite-type terug.
+    """
+    keys: list[str] = []
+    for item in items:
+        keys.extend(key for key in item if key not in MAPPED_KEYS and key not in keys)
+    used = set(RESERVED_COLUMNS)
+    columns = []
+    for key in keys[:MAX_ATTRIBUTE_COLUMNS]:
+        column = re.sub(r"[^a-z0-9_]+", "_", key.lower()).strip("_") or "veld"
+        if column in used:
+            column = f"tygron_{column}"
+        base, number = column, 2
+        while column in used:
+            column, number = f"{base}_{number}", number + 1
+        used.add(column)
+        values = [item[key] for item in items if item.get(key) is not None]
+        if values and all(isinstance(value, bool) for value in values):
+            sql_type = "INTEGER"
+        elif values and all(isinstance(value, (int, float)) and not isinstance(value, bool) for value in values):
+            sql_type = "REAL"
+        else:
+            sql_type = "TEXT"
+        columns.append((key, column, sql_type))
+    return columns
+
+
+def _column_value(value: Any) -> Any:
+    if isinstance(value, bool):
+        return int(value)
+    return _simple(value)
+
+
+def _write_layer_styles(con: sqlite3.Connection) -> None:
+    """Sla een standaardopmaak op die QGIS automatisch gebruikt bij het openen van een laag."""
+    con.execute("""
+        CREATE TABLE layer_styles (
+            id INTEGER PRIMARY KEY AUTOINCREMENT, f_table_catalog TEXT(256), f_table_schema TEXT(256),
+            f_table_name TEXT(256), f_geometry_column TEXT(256), styleName TEXT(30), styleQML TEXT,
+            styleSLD TEXT, useAsDefault BOOLEAN, description TEXT, owner TEXT(30), ui TEXT(30),
+            update_time DATETIME DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')))
+    """)
+    con.execute(
+        "INSERT INTO gpkg_contents(table_name,data_type,identifier,description) VALUES (?,?,?,?)",
+        ("layer_styles", "attributes", "layer_styles", "Standaardopmaak voor QGIS")
+    )
+    for name in STYLED_COMPONENTS:
+        con.execute(
+            "INSERT INTO layer_styles(f_table_catalog,f_table_schema,f_table_name,f_geometry_column,styleName,"
+            "styleQML,styleSLD,useAsDefault,description,owner,ui) VALUES ('','',?,'geom',?,?,'',1,?,'','')",
+            (name, f"ScenarioDossier {name}", vector_style(name), "Kleuren zoals in de ScenarioDossier-kaart")
+        )

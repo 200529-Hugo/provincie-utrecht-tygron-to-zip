@@ -5,9 +5,10 @@ from werkzeug.exceptions import Unauthorized
 
 from ..i18n import translate_message
 from ..models import ComponentType
-from ..models.api.requests.workflow import ExportRequest, InspectRequest
+from ..exporting.progress import STEPS
+from ..models.api.requests.workflow import ExportProgressRequest, ExportRequest, InspectRequest
 from ..models.api.responses.workflow import (
-    ArchiveSummaryResponse, ComponentCountsResponse, ExportResponse,
+    ArchiveSummaryResponse, ComponentCountsResponse, ExportProgressResponse, ExportResponse,
     InspectResponse, PreviewFeatureResponse, ScenarioItemResponse,
 )
 from ..services.project_service import ProjectService
@@ -50,3 +51,6 @@ class WorkflowController:
         summary = ArchiveSummaryResponse.from_metadata(archive.metadata)
         summary = replace(summary, warnings=[translate_message(warning, language) for warning in summary.warnings])
         return ExportResponse(filename=archive.filename, download=f'/api/download/{archive.filename}', summary=summary)
+
+    def progress(self, payload: ExportProgressRequest) -> ExportProgressResponse:
+        return ExportProgressResponse(**self.service.progress(payload.job_id), total=len(STEPS))

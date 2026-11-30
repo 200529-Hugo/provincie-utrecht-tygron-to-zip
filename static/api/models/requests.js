@@ -41,6 +41,11 @@
  */
 
 /**
+ * @typedef {Object} ExportProgressRequest
+ * @property {string} job_id
+ */
+
+/**
  * @typedef {Object} ExportRequest
  * @property {string} [source]
  * @property {string} [project_id]
@@ -60,6 +65,7 @@
  * @property {(Object<string, Array<string>>|null)} [selected_items]
  * @property {boolean} [rasters]
  * @property {string} [export_crs]
+ * @property {string} [job_id]
  */
 
 /**

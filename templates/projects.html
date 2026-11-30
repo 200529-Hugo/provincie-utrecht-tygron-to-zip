@@ -7,8 +7,8 @@
 {{ workflow_steps(2) }}
 <main class="entry-shell projects-shell">
     <aside class="entry-intro project-intro">
-        {% call workflow_hero('projects', t('Demonstratie' if demo_mode else 'Je werkruimte'), t('Een goed dossier begint bij de bron.')) %}
-            <p>{% if demo_mode %}{{ t('Verken de werkwijze met een demonstratieproject. Kies een project, bekijk de kaart en stel je dossier samen.') }}{% else %}{{ t('Selecteer een project uit je Tygron-domein. Daarna controleer je het scenario en kies je wat je wilt bewaren.') }}{% endif %}</p>
+        {% call workflow_hero('projects', t('Demonstratie' if demo_mode else 'Je werkruimte'), t('Kies het project dat je wilt vastleggen.')) %}
+            <p>{% if demo_mode %}{{ t('De demonstratie gebruikt fictieve gegevens en maakt geen verbinding met Tygron. Kies een project, controleer de kaart en selecteer de onderdelen voor het dossier.') }}{% else %}{{ t('Selecteer een project uit je Tygron-domein. Daarna controleer je het scenario en kies je wat je wilt bewaren.') }}{% endif %}</p>
         {% endcall %}
 {#        <ol class="workflow-guide">#}
 {#            <li><b>02</b><span>{{ t('Kies je project') }}<small>{{ t('Offline beschikbaar' if demo_mode else 'Alle projecten die je mag starten.') }}</small></span></li>#}

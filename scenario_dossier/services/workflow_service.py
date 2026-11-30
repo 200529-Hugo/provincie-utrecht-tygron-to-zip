@@ -3,6 +3,7 @@
 from contextlib import contextmanager
 from pathlib import Path
 
+from ..exporting.progress import EXPORT_PROGRESS
 from ..models import ActiveSessionCredentials, ArchiveResult, ProjectCredentials
 from ..models.api.requests.workflow import ExportRequest, InspectRequest
 from ..models.scenario.context import ScenarioContext
@@ -49,12 +50,26 @@ class WorkflowService:
                                       self.scenarios.inventory(context.data), context.warnings, context.source_crs)
 
     def export(self, payload: ExportRequest) -> ArchiveResult:
-        with self.resolve(payload) as context:
-            selected = self.scenarios.select(context.data, payload.components, payload.selected_items)
-            return self.dossiers.create(
-                context.project, context.scenario, selected,
-                notes=payload.notes, source=payload.source, warnings=context.warnings,
-                details=payload.dossier,
-                raster_fetcher=context.raster_fetcher if payload.rasters else None,
-                export_crs=payload.export_crs, source_crs=context.source_crs,
-            )
+        progress = EXPORT_PROGRESS.callback(payload.job_id)
+        if progress:
+            progress('source')
+        try:
+            with self.resolve(payload) as context:
+                selected = self.scenarios.select(context.data, payload.components, payload.selected_items)
+                result = self.dossiers.create(
+                    context.project, context.scenario, selected,
+                    notes=payload.notes, source=payload.source, warnings=context.warnings,
+                    details=payload.dossier,
+                    raster_fetcher=context.raster_fetcher if payload.rasters else None,
+                    export_crs=payload.export_crs, source_crs=context.source_crs,
+                    progress=progress,
+                )
+        except Exception:
+            EXPORT_PROGRESS.finish(payload.job_id, 'failed')
+            raise
+        EXPORT_PROGRESS.finish(payload.job_id, 'done')
+        return result
+
+    @staticmethod
+    def progress(job_id: str) -> dict:
+        return EXPORT_PROGRESS.get(job_id)

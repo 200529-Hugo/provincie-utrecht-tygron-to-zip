@@ -14,7 +14,7 @@ Wij hebben ScenarioDossier beoordeeld met het SIIA-kompas (Sustainable, Inclusiv
 
 Het dossier slaat dezelfde gegevens in meerdere formaten op: de bron-JSON, CSV, GeoJSON en GeoPackage. Dat helpt bij hergebruik en maakt het dossier onafhankelijk van één leverancier. Het kost ook opslag en verwerking, en wij hebben nog niet gemeten hoeveel. Tijdens de hackathon zagen we dat we bij het ontwerp niet hebben gevraagd welke formaten een gebruiker echt nodig heeft.
 
-Relatie met de SDG's: dit raakt aan SDG 12, verantwoorde consumptie en productie, omdat het gaat om zuinig omgaan met opslag en rekenkracht. Dit is een voorstel. Leg het naast de SDG-keuze die het team in Sprint 2 heeft gemaakt (#32).
+Relatie met de SDG's: het project werkt aan SDG 3, goede gezondheid en welzijn. Het dossier bewaart gezondheidsindicatoren zoals hittestress en groen op loopafstand, zodat ze na de Tygron-sessie te raadplegen blijven. Deze les gaat over iets anders: zuinig omgaan met opslag en rekenkracht. Dat past bij SDG 12, verantwoorde consumptie en productie. De les vervangt de projectkeuze voor SDG 3 dus niet, maar laat zien dat een keuze voor hergebruik ook een duurzaamheidskant heeft.
 
 ## De ontwerpkeuze
 

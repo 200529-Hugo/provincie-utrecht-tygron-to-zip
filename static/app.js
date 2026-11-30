@@ -5,6 +5,7 @@ import {createSourceForm} from './workflow/source-form.js';
 import {inspectScenario, exportDossier} from './api/workflow.js';
 import {createSelectionPanel} from './workflow/selection-panel.js';
 import {renderExportResult} from './workflow/export-result.js';
+import {createJobId, watchExportProgress} from './workflow/export-progress.js';
 import {readDossierFields, setDefaultReference} from './workflow/dossier-form.js';
 import {
     drawScenarioMap,
@@ -168,9 +169,12 @@ async function doExport() {
     exportButton.disabled = true;
     exportButton.firstElementChild.textContent = t('Dossier opbouwen…');
     exporting = true;
+    const jobId = createJobId();
+    const stopProgress = watchExportProgress(jobId, $('#exportSelectionCount'));
 
     try {
         const exportPayload = {
+            job_id: jobId,
             ...sourceForm.payload(),
             notes: $('#notes').value,
             dossier: readDossierFields(),
@@ -192,6 +196,7 @@ async function doExport() {
     } catch (error) {
         toast(error.message);
     } finally {
+        stopProgress();
         exporting = false;
         updateItemSelection();
         exportButton.firstElementChild.textContent = t('Dossier maken');

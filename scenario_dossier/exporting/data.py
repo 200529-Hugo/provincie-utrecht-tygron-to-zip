@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
 import json
 import re
@@ -70,8 +71,21 @@ def _write_csv(path: Path, items: Iterable[dict[str, Any]]) -> None:
 
 
 def _write_json(path: Path, obj: Any) -> None:
-    """Schrijf JSON met leesbare inspringing en Nederlandse tekens."""
-    path.write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")
+    """Schrijf JSON met leesbare inspringing en Nederlandse tekens.
+
+    json.dump schrijft in stukken naar het bestand, zonder eerst de hele tekst in het geheugen te bouwen (Trello #121).
+    """
+    with path.open("w", encoding="utf-8") as handle:
+        json.dump(obj, handle, ensure_ascii=False, indent=2)
+
+
+def sha256_file(path: Path, chunk_size: int = 1 << 20) -> str:
+    """Bereken de SHA-256 per megabyte, zodat een groot raster niet in zijn geheel in het geheugen komt."""
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        while chunk := handle.read(chunk_size):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def _dossier_fields(value: dict[str, Any] | None) -> dict[str, str]:

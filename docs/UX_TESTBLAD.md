@@ -12,7 +12,7 @@ bevindingen gaan naar de analyse van #93.
 | Duur          | 30 tot 35 minuten per deelnemer                                                                                         |
 | Rollen        | Eén begeleider leest de opdrachten voor. Eén observator vult het formulier in en zegt niets.                            |
 | Deelnemer     | Krijgt een code (P1, P2, …). We noteren geen naam. Wel de rol: GIS-gebruiker, beleidsmedewerker of anders.              |
-| Omgeving      | ScenarioDossier draait lokaal op `http://127.0.0.1:8080` in de demonstratiemodus. Voor use case 4 staat QGIS 3.x klaar. |
+| Omgeving      | ScenarioDossier in de browser via de testomgeving op de server, zoals gebruikers het straks krijgen. Gebruik de demonstratiemodus. Voor use case 4 staat QGIS 3.x klaar. |
 | Hulp          | De begeleider helpt pas als de deelnemer er zelf om vraagt of twee minuten vastzit. Elke hulp wordt genoteerd.          |
 | Hardop denken | Vraag de deelnemer te vertellen wat die zoekt en verwacht.                                                              |
 
@@ -20,7 +20,8 @@ Zeg vooraf: "We testen de applicatie, niet jou. Als iets niet lukt, ligt dat aan
 
 ### Klaarzetten
 
-1. Start de app volgens de [README](../README.md) en open `http://127.0.0.1:8080`.
+1. Open de testomgeving van ScenarioDossier in de browser. Is er nog geen server, start de app dan zelf volgens de
+   [README](../README.md) en noteer dat de sessie lokaal draaide.
 2. Controleer dat **Demonstratie openen** het projectenoverzicht toont met Merwedekanaalzone, Stationsgebied Utrecht,
    Kromme Rijngebied en Merwedekanaalzone · RD New.
 3. Leeg de downloadmap of noteer welke ZIP-bestanden er al staan.

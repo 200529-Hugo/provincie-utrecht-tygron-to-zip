@@ -24,6 +24,7 @@ class DossierService:
         raster_fetcher: Callable[[int], bytes] | None = None,
         export_crs: str = WGS84,
         source_crs: str | None = None,
+        progress: Callable[[str], None] | None = None,
     ) -> ArchiveResult:
         if not project_name.strip() or not scenario_name.strip():
             raise ValueError("Projectnaam en scenarionaam zijn verplicht.")
@@ -39,5 +40,6 @@ class DossierService:
             dossier_fields=(details or DossierDetails()).to_dict(),
             export_crs=export_crs,
             source_crs=source_crs,
+            progress=progress,
         )
         return ArchiveResult(archive, metadata)

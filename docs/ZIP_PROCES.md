@@ -192,11 +192,20 @@ Iedere tabel bevat de genormaliseerde velden:
 | `unit`        | Eenheid                                                              |
 | `description` | Beschrijving of waarschuwingstekst                                   |
 | `source_json` | Volledige properties als compacte JSON                               |
-| `geom`        | GeoPackage-geometrie, wanneer de component ruimtelijke records bevat |
+| `geom`        | GeoPackage-geometrie, alleen in een featuretable                     |
 
-Wanneer minimaal één record in een component geometrie bevat, wordt de tabel als featuretable geregistreerd.
-Niet-ruimtelijke records in dezelfde tabel krijgen dan `NULL` in `geom`. Zonder geometrie wordt de tabel als
-attributentabel geregistreerd.
+Daarna volgt per Tygron-eigenschap die geen vaste kolom heeft een eigen kolom, bijvoorbeeld `cost`, `severity`,
+`minvalue` of `target` (Trello #112). Kolomnamen zijn kleine letters met underscores. Een naam die botst met een vaste
+kolom krijgt het voorvoegsel `tygron_`. Getallen worden `REAL`, waar/onwaar wordt `INTEGER` en lijsten of objecten
+worden compacte JSON-tekst. Er zijn maximaal 60 extra kolommen per tabel.
+
+`measures` en `alerts` worden altijd als featuretable geregistreerd, ook als geen enkel record een locatie heeft
+(Trello #111). Records zonder locatie krijgen `NULL` in `geom`. `overlays` en `indicators` zijn een featuretable als
+minimaal één record geometrie heeft, anders een attributentabel.
+
+De tabel `layer_styles` bevat voor `measures` en `alerts` een standaardopmaak in QML (Trello #114). QGIS laadt die
+automatisch bij het openen van de laag. Naast iedere GeoTIFF in `rasters/` staat een `.qml`-bestand met de
+kleurenschaal van de overlay, op basis van de legenda of het minimum en maximum.
 
 De geometrie wordt in WKB verpakt met een GeoPackage-header en SRS-ID 4326. Ondersteund zijn:
 

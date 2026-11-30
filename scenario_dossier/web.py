@@ -11,8 +11,9 @@ from .controllers.workflow_controller import WorkflowController
 from .http.context import register_request_context
 from .http.errors import register_error_handlers
 from .models import ScenarioData
-from .routes import api, pages
+from .routes import api, basemap, pages
 from .services.auth_service import AuthService
+from .services.basemap_service import BasemapService
 from .services.scenario_service import ScenarioService
 from .services.thumbnail_service import ThumbnailService
 
@@ -41,16 +42,19 @@ def create_app(config=None):
                                   cache_dir=app.config['THUMBNAIL_CACHE_DIR'])
     app.extensions['auth'] = auth
     app.extensions['thumbnails'] = thumbnails
+    app.extensions['basemap'] = BasemapService(app.config['BASEMAP_DIR'])
     app.extensions['controllers'] = {
         'auth': AuthController(auth),
         'projects': ProjectController(thumbnails),
         'workflow': WorkflowController(app.config['EXPORT_DIR']),
-        'files': FileController(app.config['EXPORT_DIR'], ROOT / 'docs'),
-        'settings': SettingsController(app.config, ROOT),
+        'files': FileController(app.config['EXPORT_DIR'], ROOT / 'docs', app.config['EXPORT_RETENTION']),
+        'settings': SettingsController(app.config, ROOT, app.extensions['basemap']),
     }
+    app.extensions['controllers']['files'].cleanup()
     register_request_context(app)
     register_error_handlers(app)
     app.register_blueprint(api)
+    app.register_blueprint(basemap)
     app.register_blueprint(pages)
     return app
 

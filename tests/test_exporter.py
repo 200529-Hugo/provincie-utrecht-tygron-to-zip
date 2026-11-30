@@ -74,7 +74,11 @@ class ExporterTests(unittest.TestCase):
             self.assertEqual(validate_dossier_directory(extract)["status"], "goedgekeurd")
             with closing(sqlite3.connect(extract / "gis/scenario.gpkg")) as con:
                 tables = {r[0] for r in con.execute("SELECT table_name FROM gpkg_contents")}
-                self.assertEqual(tables, {"overlays", "indicators", "measures", "alerts"})
+                self.assertEqual(tables, {"overlays", "indicators", "measures", "alerts", "layer_styles"})
+                styled = {r[0] for r in con.execute("SELECT f_table_name FROM layer_styles WHERE useAsDefault=1")}
+                self.assertEqual(styled, {"measures", "alerts"})
+                spatial = {r[0] for r in con.execute("SELECT table_name FROM gpkg_geometry_columns")}
+                self.assertEqual(spatial, {"measures", "alerts"})
                 self.assertEqual(con.execute("SELECT count(*) FROM measures").fetchone()[0], expected_measures)
                 self.assertEqual(con.execute("SELECT count(geom) FROM measures").fetchone()[0], expected_measures)
             for line in (extract / "metadata/manifest-sha256.txt").read_text().splitlines():

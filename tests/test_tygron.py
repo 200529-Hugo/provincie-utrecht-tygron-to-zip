@@ -2,6 +2,9 @@ import json
 import unittest
 from unittest.mock import patch
 
+from urllib.error import HTTPError
+
+from scenario_dossier.integrations.tygron.alerts import _panel_alert, _warning_alert
 from scenario_dossier.tygron import TygronClient, TygronRootClient
 
 
@@ -64,6 +67,45 @@ class TygronClientTests(unittest.TestCase):
         )
         self.assertIn("f=GEOJSON", measure_url)
         self.assertIn("crs=4326", measure_url)
+
+
+class AlertLocationTests(unittest.TestCase):
+    """Trello #107: alerts krijgen een locatie als Tygron die levert."""
+
+    def test_warning_on_a_measure_uses_the_measure_location(self):
+        measure = {"type": "Feature", "geometry": {"type": "MultiPolygon", "coordinates": [[[[5.1, 52.1], [5.2, 52.1], [5.2, 52.2], [5.1, 52.1]]]]},
+                   "properties": {"id": 7, "name": "Park", "warnings": "Te duur"}}
+        alert = _warning_alert("measures", measure)
+        self.assertEqual(alert["geometry"]["type"], "MultiPolygon")
+        self.assertEqual(alert["properties"]["source"], "measures")
+        self.assertNotIn("geometry", _warning_alert("overlays", {"id": 1, "name": "Heat", "warnings": "Te warm"}))
+
+    def test_panel_feature_geometry_is_used_and_unusable_geometry_is_dropped(self):
+        panel = {"type": "Feature", "geometry": {"type": "Point", "coordinates": [5.2, 52.2]},
+                 "properties": {"id": 4, "name": "Aandacht", "attributes": {"ATTENTION": [1]}}}
+        self.assertEqual(_panel_alert(panel)["geometry"]["coordinates"], [5.2, 52.2])
+        rd_panel = {"id": 5, "attributes": {"ATTENTION": [1]}, "point": {"type": "Point", "coordinates": [135808.2, 455263.0]}}
+        self.assertNotIn("geometry", _panel_alert(rd_panel))
+        self.assertNotIn("geometry", _panel_alert({"id": 6, "attributes": {"ATTENTION": [1]}, "polygons": "POLYGON EMPTY"}))
+
+    @patch("scenario_dossier.tygron._open_authenticated")
+    def test_panels_are_requested_as_geojson_with_a_json_fallback(self, urlopen):
+        def response(request, timeout=0):
+            url = request.full_url
+            if "/panels/" in url and "f=GEOJSON" in url:
+                raise HTTPError(url, 400, "Bad Request", {}, None)
+            if "/measures/" in url:
+                return FakeResponse({"type": "FeatureCollection", "features": []})
+            if "/panels/" in url:
+                return FakeResponse([{"id": 4, "attributes": {"ATTENTION": [1]}}])
+            return FakeResponse([])
+
+        urlopen.side_effect = response
+        data, warnings = TygronClient("https://engine.tygron.com", "token").fetch_all()
+        panel_urls = [call.args[0].full_url for call in urlopen.call_args_list if "/panels/" in call.args[0].full_url]
+        self.assertIn("f=GEOJSON", panel_urls[0])
+        self.assertEqual(len(data["alerts"]), 1)
+        self.assertNotIn("Panel-attenties", " ".join(warnings))
 
 
 class TygronRootClientTests(unittest.TestCase):

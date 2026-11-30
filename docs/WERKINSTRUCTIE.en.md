@@ -10,8 +10,7 @@ flowchart LR
 
 ## 1. Create a dossier
 
-Install the dependencies with `python3 -m pip install -r requirements.txt`, start the application with `python3 app.py`
-and open `http://127.0.0.1:8080`.
+Open ScenarioDossier in your browser using the link provided by the province. You do not need to install anything.
 
 ### Log in and select a project
 
@@ -42,205 +41,15 @@ The dossier format and source data are unchanged.
       be included; excluded spatial records disappear from the map.
     - Click a spatial record's name to centre the map on it. A previously deselected object is automatically selected. *
       *All** and **None** update the entire selection.
-    - **OpenMapTiles active** means the local basemap is loaded. When **Basemap unavailable** is shown, scenario objects
-      remain visible against a neutral background.
+    - The top right of the map shows which basemap you see. **OpenMapTiles active** or **Public basemap active** means a
+      basemap is loaded. When **Basemap unavailable** is shown, scenario objects remain visible against a neutral background.
 5. Record the reasons for the decision under **Notes and considerations**.
 6. Open **Dossier passport** and review reference, owner, author, decision date and status, alternatives, classification
    and retention period.
 7. Review the individual selection in **Items in dossier** and choose **Create dossier**. Only selected records are
    written to JSON, CSV, GeoJSON, GeoPackage, the report and any raster exports.
-8. Download the ZIP file and transfer it to the designated dossier location.
-
-### Install a local OpenMapTiles basemap
-
-OpenMapTiles is optional: export, validation and selection work without a basemap. A local basemap makes it easier to
-check where measures and alerts are located. MapLibre is included in ScenarioDossier; map tiles and the local tile
-server are configured separately.
-
-```mermaid
-flowchart LR
-    B["Browser"] --> S["ScenarioDossier<br/>port 8080"]
-    B --> T["TileServer GL<br/>port 8081"]
-    T --> M["data/tiles.mbtiles"]
-    S --> D["Measures and alerts"]
-```
-
-#### 1. Install prerequisites
-
-Install before starting:
-
-- **Docker Desktop** on macOS or Windows, or Docker Engine on Linux;
-- **Docker Compose v2** (`docker compose`);
-- **Git**, **Make** and **Bash**;
-- approximately 15 GB of free disk space and preferably 8 GB of memory for a small extract.
-
-Start Docker Desktop and check in a terminal:
-
-```bash
-docker --version
-docker compose version
-docker info
-git --version
-make --version
-```
-
-All commands should finish without errors. On Windows, prefer WSL2 and store OpenMapTiles in the Linux file system, for
-example `/home/<user>`, rather than `/mnt/c`.
-
-#### 2. Place OpenMapTiles next to ScenarioDossier
-
-This guide assumes two adjacent directories:
-
-```text
-INNO/
-├── project/          ScenarioDossier
-└── openmaptiles/     OpenMapTiles
-```
-
-From the project directory, go up one level and clone OpenMapTiles:
-
-```bash
-cd ..
-git clone https://github.com/openmaptiles/openmaptiles.git
-cd openmaptiles
-```
-
-If `openmaptiles` already exists, skip `git clone` and enter that directory directly.
-
-#### 3. Set the level of detail
-
-Open `openmaptiles/.env` and check these values:
-
-```dotenv
-MIN_ZOOM=0
-MAX_ZOOM=14
-MBTILES_FILE=tiles.mbtiles
-```
-
-Zoom level 14 is needed to recognise streets and buildings in an area development project. Use it for a small extract. A
-full Netherlands tile set at zoom level 14 requires considerably more processing and storage. Start with `MAX_ZOOM=12`
-for a quicker trial if needed.
-
-#### 4. Download Utrecht data and generate tiles
-
-The route for the demo and Utrecht projects uses the compact Utrecht extract from BBBike:
-
-```bash
-./quickstart.sh Utrecht bbbike
-```
-
-This downloads Docker images and OpenStreetMap data, builds the database and writes:
-
-```text
-openmaptiles/data/tiles.mbtiles
-```
-
-The first run can take a long time. Keep the terminal open and prevent the computer from sleeping. Progress and errors
-are also recorded in `openmaptiles/quickstart.log`.
-
-Be aware that `quickstart.sh` removes the previous database and the existing file named by `MBTILES_FILE` within the
-OpenMapTiles installation. Copy an existing tile set to a safe location first if you need to retain it.
-
-For scenarios outside the Utrecht extract:
-
-- select a custom rectangle or polygon using the BBBike extract service and place the `.osm.pbf` file in
-  `openmaptiles/data/`;
-- or use `./quickstart.sh netherlands geofabrik` for the Netherlands and increase `MAX_ZOOM` in small steps.
-
-List the available Geofabrik areas with:
-
-```bash
-make list-geofabrik
-```
-
-#### 5. Use an existing MBTiles file
-
-If you already have an OpenMapTiles-compatible MBTiles file, skip step 4. Place it at:
-
-```text
-openmaptiles/data/tiles.mbtiles
-```
-
-The filename must match `MBTILES_FILE` in `.env` and `/data/tiles.mbtiles` in `style/config.json`. An arbitrary raster
-MBTiles file will not work: the included style expects vector tiles following the OpenMapTiles schema.
-
-#### 6. Start the tile server
-
-Run the tile server from `openmaptiles`. Port 8081 avoids a conflict with ScenarioDossier on port 8080:
-
-```bash
-TPORT=8081 make start-tileserver
-```
-
-Check these addresses:
-
-- `http://127.0.0.1:8081/health`
-- `http://127.0.0.1:8081/styles/OSM%20OpenMapTiles/style.json`
-
-Or check from a terminal:
-
-```bash
-curl --fail http://127.0.0.1:8081/health
-curl --fail --output /dev/null http://127.0.0.1:8081/styles/OSM%20OpenMapTiles/style.json
-```
-
-The container keeps running in the background. View its status and logs with:
-
-```bash
-docker compose ps tileserver-gl
-docker compose logs --tail=100 tileserver-gl
-```
-
-Stop it later with:
-
-```bash
-make stop-tileserver
-```
-
-Windows PowerShell sets a temporary environment variable differently. If Make is available outside WSL, use:
-
-```powershell
-$env:TPORT="8081"
-make start-tileserver
-```
-
-#### 7. Start and check ScenarioDossier
-
-Open a second terminal, return to `project` and start the application:
-
-```bash
-python3 app.py
-```
-
-Open `http://127.0.0.1:8080`, choose a source and select **Check connection**. Step 3 should show **OpenMapTiles active
-** in the upper right.
-
-ScenarioDossier uses this default style:
-
-```text
-http://127.0.0.1:8081/styles/OSM%20OpenMapTiles/style.json
-```
-
-To use another host, port or style:
-
-```bash
-OPENMAPTILES_STYLE_URL="http://mapserver:8081/styles/custom-style/style.json" python3 app.py
-```
-
-#### Troubleshooting
-
-| Message or problem                              | Likely cause                                                                | Solution                                                                                                  |
-|-------------------------------------------------|-----------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------|
-| **Basemap unavailable**                         | The tile server is stopped, port 8081 is busy or the style URL is incorrect | Test `/health`, inspect `docker compose logs --tail=100 tileserver-gl` and check `OPENMAPTILES_STYLE_URL` |
-| **Basemap does not cover this area**            | The server works, but `tiles.mbtiles` does not contain the scenario area    | Generate an extract covering the entire project and restart the server                                    |
-| Map stays coarse when zooming                   | `MAX_ZOOM` was too low during generation                                    | Increase the zoom level in `.env` and generate `tiles.mbtiles` again                                      |
-| Only scenario objects on a plain background     | The fallback works but the basemap does not                                 | Check the tile server, style and browser console; export can continue                                     |
-| Port 8081 is already in use                     | Another process uses this port                                              | For example, choose `TPORT=8082` and start ScenarioDossier with a style URL on port 8082                  |
-| `exec format error` or container does not start | Docker image and processor architecture do not match                        | Update OpenMapTiles and Docker Desktop; on Apple Silicon, enable x86/amd64 emulation if needed            |
-| Quickstart stops partway through                | Insufficient memory, storage or a download error                            | Check free space, Docker resources and `quickstart.log`, then run quickstart again                        |
-
-**Basemap does not cover this area** means the server is running but the scenario objects lie outside the tile file's
-bounds. **Basemap unavailable** means no basemap could be loaded.
+8. Download the ZIP file straight away and transfer it to the designated dossier location. ScenarioDossier is not an
+   archive: the dossier stays on the server for at most 24 hours and only you can download it, in the same browser.
 
 ### Active Tygron session
 
@@ -257,8 +66,8 @@ names with the project team.
 ### Existing login key
 
 1. Obtain a Tygron login key and treat it as a secret.
-2. Use it in the login page's password field, or choose **Use a login key** on the project dashboard (
-   `/workflow?mode=legacy`) for the existing manual method.
+2. Use it in the login page's password field, or choose **Use a login key** on the login page or the project
+   dashboard for the existing manual method.
 3. For the manual method, enter the Tygron URL, username and login key. The domain can be empty if your account provides
    it.
 4. Choose **Load projects**.
@@ -272,17 +81,21 @@ version.
 
 ## 2. Open in QGIS
 
-Conceptually tested for QGIS 3.x:
+The extended instructions with images (in Dutch) are in `docs/QGIS_WERKINSTRUCTIE.md` in the project folder. Below is the short version.
+
+Tested with QGIS 3.44 on 29 November 2026 (headless, with a demo dossier in WGS 84 and RD New):
 
 1. Extract the ZIP dossier without changing its internal directory structure.
 2. Open QGIS and choose **Layer > Add Layer > Add Vector Layer**.
 3. Select `gis/scenario.gpkg`.
-4. Add the required layers/tables. `measures` and `alerts` may contain geometry; `overlays` and `indicators` are usually
-   tables.
-5. Open the attribute table to view values, status, descriptions and the full `source_json`.
+4. Add the required layers and tables. `measures` and `alerts` are always map layers. `overlays` and `indicators` are
+   tables without geometry.
+5. Open the attribute table. Besides the fixed fields (name, status, value, unit, description), every Tygron property
+   has its own column, such as `cost` or `severity`. The full original is stored in `source_json`.
 6. Add files from `rasters/` using **Layer > Add Layer > Add Raster Layer**.
-7. Set symbology based on `status`, `severity` or `value`. Save custom styling in a separate QGIS project; do not change
-   the dossier's source files.
+7. Styling loads automatically. `measures` and `alerts` use the ScenarioDossier map colours (stored in the
+   `layer_styles` table). A raster uses the colour ramp from the `.qml` file with the same name. Save custom styling in
+   a separate QGIS project and do not change the files in the dossier.
 8. Compare a sample of object counts with `metadata/validatierapport.json`.
 
 The GeoPackage uses the CRS selected under **Dossier details -> GIS output**. The individual files in
@@ -299,11 +112,14 @@ The GeoPackage uses the CRS selected under **Dossier details -> GIS output**. Th
 ArcGIS Online/Enterprise can import GeoJSON and CSV. Publish only a verified working copy and consider any sensitive
 attributes.
 
+A draft guide for the NL3D 3D viewer (in Dutch) is in `docs/NL3D_HANDLEIDING.md` in the project folder. It lists which
+dossier files NL3D can read.
+
 ## 4. Check integrity
 
 ### Using ScenarioDossier
 
-1. Open `http://127.0.0.1:8080/controle` or choose **Validate dossier** in the header.
+1. Choose **Validate dossier** in the header.
 2. Select the original ZIP dossier or drag it into the upload area.
 3. Choose **Validate dossier**.
 4. Confirm that the result is **Approved**, particularly the **SHA-256 manifest** check.
@@ -323,12 +139,8 @@ On Windows PowerShell, use `Get-FileHash -Algorithm SHA256 <file>` for each line
 or corrupted after export. The manifest verifies all dossier contents except the manifest itself.
 
 Automatic content validation is recorded in `metadata/validatierapport.json`. A dossier is offered only when required
-metadata, source files, CSV files, GeoJSON files and the four GeoPackage tables are internally consistent. After
-extraction, validation can be repeated from the project directory:
-
-```bash
-python3 -m scenario_dossier.validation /path/to/extracted-dossier
-```
+metadata, source files, CSV files, GeoJSON files and the four GeoPackage tables are internally consistent. To repeat
+the validation later, upload the ZIP file through **Validate dossier**.
 
 ## 5. Minimum dossier review
 

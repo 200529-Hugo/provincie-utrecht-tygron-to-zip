@@ -32,6 +32,25 @@ function blankStyle() {
     };
 }
 
+function fallbackStyle(config) {
+    return {
+        version: 8,
+        sources: {
+            fallback: {
+                type: 'raster',
+                tiles: [config.fallback_tile_url],
+                tileSize: 256,
+                maxzoom: 19,
+                attribution: config.fallback_attribution || ''
+            }
+        },
+        layers: [
+            {id: 'background', type: 'background', paint: {'background-color': '#e9ece6'}},
+            {id: 'fallback', type: 'raster', source: 'fallback'}
+        ]
+    };
+}
+
 function status(text, available) {
     const element = document.querySelector('#basemapStatus');
     element.textContent = text;
@@ -39,26 +58,32 @@ function status(text, available) {
 }
 
 async function resolveStyle() {
+    let config = {};
     try {
-        const config = await getMapConfig();
+        config = await getMapConfig();
         if (!config.style_url) {
             throw Error(t('Geen OpenMapTiles-stijl geconfigureerd.'));
         }
-        const styleDocument = await getMapStyle({url: config.style_url}, AbortSignal.timeout(1200));
+        // Een relatief adres, zoals de ingebouwde basiskaart, wordt eerst volledig gemaakt.
+        const styleUrl = new URL(config.style_url, location.href).href;
+        const styleDocument = await getMapStyle({url: styleUrl}, AbortSignal.timeout(1200));
         const tileSource = Object.values(styleDocument.sources || {})
             .find(source => source.type === 'vector' && source.url);
         let coverage;
 
         if (tileSource) {
-            const tileJsonUrl = new URL(tileSource.url, config.style_url).href;
+            const tileJsonUrl = new URL(tileSource.url, styleUrl).href;
             // Ontbrekende metadata mag de basiskaart niet uitschakelen.
             const tileJson = await getTileMetadata({url: tileJsonUrl}, AbortSignal.timeout(1200)).catch(() => ({}));
             if (Array.isArray(tileJson.bounds) && tileJson.bounds.length === 4) {
                 coverage = tileJson.bounds.map(Number);
             }
         }
-        return {style: config.style_url, available: true, coverage};
+        return {style: styleUrl, available: true, coverage, kind: 'openmaptiles'};
     } catch (error) {
+        if (config.fallback_tile_url) {
+            return {style: fallbackStyle(config), available: true, kind: 'fallback'};
+        }
         return {style: blankStyle(), available: false};
     }
 }
@@ -211,21 +236,21 @@ function addScenarioLayers(map, data) {
         id: 'measure-polygons',
         type: 'fill',
         source: SOURCE_ID,
-        filter: ['all', measureFilter, ['==', ['geometry-type'], 'Polygon']],
+        filter: ['all', measureFilter, ['in', ['geometry-type'], ['literal', ['Polygon', 'MultiPolygon']]]],
         paint: {'fill-color': '#ec0000', 'fill-opacity': 0.22, 'fill-outline-color': '#a90000'}
     });
     map.addLayer({
         id: 'measure-lines',
         type: 'line',
         source: SOURCE_ID,
-        filter: ['all', measureFilter, ['==', ['geometry-type'], 'LineString']],
+        filter: ['all', measureFilter, ['in', ['geometry-type'], ['literal', ['LineString', 'MultiLineString']]]],
         paint: {'line-color': '#231b1b', 'line-width': 4, 'line-opacity': 0.9}
     });
     map.addLayer({
         id: 'measure-points',
         type: 'circle',
         source: SOURCE_ID,
-        filter: ['all', measureFilter, ['==', ['geometry-type'], 'Point']],
+        filter: ['all', measureFilter, ['in', ['geometry-type'], ['literal', ['Point', 'MultiPoint']]]],
         paint: {
             'circle-color': '#231b1b',
             'circle-radius': 7,
@@ -237,21 +262,21 @@ function addScenarioLayers(map, data) {
         id: 'alert-polygons',
         type: 'fill',
         source: SOURCE_ID,
-        filter: ['all', alertFilter, ['==', ['geometry-type'], 'Polygon']],
+        filter: ['all', alertFilter, ['in', ['geometry-type'], ['literal', ['Polygon', 'MultiPolygon']]]],
         paint: {'fill-color': '#f6be00', 'fill-opacity': 0.38, 'fill-outline-color': '#ec0000'}
     });
     map.addLayer({
         id: 'alert-lines',
         type: 'line',
         source: SOURCE_ID,
-        filter: ['all', alertFilter, ['==', ['geometry-type'], 'LineString']],
+        filter: ['all', alertFilter, ['in', ['geometry-type'], ['literal', ['LineString', 'MultiLineString']]]],
         paint: {'line-color': '#ec0000', 'line-width': 4, 'line-dasharray': [1.5, 1.2]}
     });
     map.addLayer({
         id: 'alert-points',
         type: 'circle',
         source: SOURCE_ID,
-        filter: ['all', alertFilter, ['==', ['geometry-type'], 'Point']],
+        filter: ['all', alertFilter, ['in', ['geometry-type'], ['literal', ['Point', 'MultiPoint']]]],
         paint: {
             'circle-color': '#ec0000',
             'circle-radius': 8,
@@ -342,7 +367,8 @@ export async function drawScenarioMap(items) {
     status(
         !resolved.available
             ? t('Basiskaart niet actief')
-            : covered ? t('OpenMapTiles actief') : t('Basiskaart dekt gebied niet'),
+            : resolved.kind === 'fallback' ? t('Openbare ondergrond actief')
+                : covered ? t('OpenMapTiles actief') : t('Basiskaart dekt gebied niet'),
         covered
     );
     scenarioMap = new Map({

@@ -71,10 +71,14 @@ class TygronClient:
             'measures': self.fetch_component('measures', 'GEOJSON', 4326),
         }
         try:
-            panels = self.fetch_component('panels', 'JSON', 4326)
-        except TygronError as error:
-            panels = []
-            warnings.append(f'Panel-attenties konden niet worden opgehaald: {error}')
+            # GeoJSON levert de locatie van een panel in WGS 84, net als bij maatregelen.
+            panels = self.fetch_component('panels', 'GEOJSON', 4326)
+        except TygronError:
+            try:
+                panels = self.fetch_component('panels', 'JSON', 4326)
+            except TygronError as error:
+                panels = []
+                warnings.append(f'Panel-attenties konden niet worden opgehaald: {error}')
         alerts = []
         for name, items in components.items():
             for item in items:

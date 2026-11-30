@@ -24,6 +24,9 @@ De code gebruikt MVC met services. Routes, controllers, services, modellen en be
 
 ## Snel starten
 
+Deze stappen zijn voor een ontwikkelcomputer. Voor installatie op de server van de provincie: zie
+[docs/BEHEER.md](docs/BEHEER.md#scenariodossier-starten-op-de-server).
+
 Python 3.11+ en Flask zijn nodig. Beide startbestanden gebruiken dezelfde Flask-app met MVC en services. Maak een virtuele omgeving en installeer de afhankelijkheden vanuit de projectmap.
 
 **macOS/Linux (terminal):**
@@ -61,47 +64,25 @@ Tests uitvoeren:
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-## Interactieve kaart en OpenMapTiles
+## Interactieve kaart en basiskaart
 
 Stap 3 toont een ruime onderdelenlijst naast een kaartpreview. Zoek op naam, type of status en filter op categorie, selectie of onderdelen op de kaart. **Resultaten selecteren/wissen** en de groepsvakjes werken alleen op de zichtbare zoek- en filterresultaten. Een hele rij is aanklikbaar; de aparte kaartknop bekijkt een object zonder de selectie te veranderen. **Dossiergegevens** bevat de optionele metadata en toelichting in een eigen tab. De exportknop en selectietelling blijven onderaan bereikbaar. Op kleine schermen is de kaart standaard ingeklapt en gebruikt de lijst gewone paginascroll.
 
 De kaart en ZIP-export volgen dezelfde selectie. De kaart biedt afzonderlijke laagknoppen en toont broninformatie in een popup. MapLibre en alle bijbehorende browserbestanden staan lokaal in `static`; de scenario-objecten blijven daarom ook zonder internet of actieve basiskaart zichtbaar.
 
-OpenMapTiles is optioneel en wordt niet samen met ScenarioDossier geïnstalleerd. Voor een nieuwe installatie zijn Docker, Docker Compose, Git, Make en voldoende schijfruimte nodig. De uitgebreide installatie-instructie, inclusief een compacte Utrecht-extract, staat in [docs/WERKINSTRUCTIE.md](docs/WERKINSTRUCTIE.md#lokale-openmaptiles-basiskaart-installeren).
+De basiskaart zit in het project, in de map `basiskaart/`. ScenarioDossier serveert die zelf onder `/basiskaart/`. Er
+is geen Docker, OpenMapTiles-installatie of aparte kaartserver nodig: na `python3 app.py` (of de serverstart uit
+[docs/BEHEER.md](docs/BEHEER.md)) is de kaart er gewoon. Boven de kaart staat dan **OpenMapTiles actief**.
 
-**Windows:** draai ScenarioDossier rechtstreeks in PowerShell met de instructies hierboven. Voor de OpenMapTiles-tooling is **WSL2 (bijvoorbeeld Ubuntu) met Docker Desktop en ingeschakelde WSL-integratie** de aanbevolen route. Installeer Git en Make binnen WSL en voer de Linux-commando's uit in de WSL-terminal. Zorg dat de `openmaptiles`-map naast de ScenarioDossier-projectmap staat, bij voorkeur beide binnen het WSL-bestandssysteem wanneer je OpenMapTiles bouwt. Controleer met `docker compose version` en `make --version` of de benodigde tooling vanuit WSL beschikbaar is. Een kaartserver in Docker Desktop/WSL is doorgaans via `http://127.0.0.1:8081` bereikbaar vanuit de Windows-browser wanneer poort 8081 is gepubliceerd. De basiskaart is niet verplicht: de applicatie werkt ook zonder OpenMapTiles.
+De huidige tegels dekken het gebied rond Utrecht van 52,02 tot 52,14 °N. Voor een project daarbuiten meldt de kaart
+**Basiskaart dekt gebied niet**. Een nieuwe tegelset maken is een eenmalige klus voor een ontwikkelaar, zie
+[basiskaart/README.md](basiskaart/README.md).
 
-Als OpenMapTiles al is ingericht, zoekt ScenarioDossier standaard naar deze stijl:
+Een andere kaartserver gebruiken kan nog steeds met `OPENMAPTILES_STYLE_URL`. Die gaat dan voor de ingebouwde kaart.
 
-```text
-http://127.0.0.1:8081/styles/OSM%20OpenMapTiles/style.json
-```
+Ontbreekt de basiskaart of is die niet bereikbaar, dan gebruikt de kaart automatisch de openbare BRT-Achtergrondkaart van PDOK en meldt de interface **Openbare ondergrond actief**. Stel met `FALLBACK_TILE_URL` een andere XYZ-tegelbron in, of maak de variabele leeg om de terugvaloptie uit te zetten. Daarbij hoort `FALLBACK_TILE_ATTRIBUTION` voor de bronvermelding. Zonder terugvaloptie meldt de interface **Basiskaart niet actief** en gebruikt zij een neutrale achtergrond. Measures en alerts blijven in beide gevallen raadpleegbaar.
 
-De afwijkende poort voorkomt een conflict met ScenarioDossier op poort 8080. Vanuit een installatie naast de projectmap start je de tileserver in een tweede terminal (Linux/macOS of Windows via WSL2):
-
-```bash
-cd ../openmaptiles
-TPORT=8081 make start-tileserver
-```
-
-De tileserver leest `../openmaptiles/data/tiles.mbtiles`. Voor Nederlandse projecten zijn tegels nodig waarvan de begrenzing het projectgebied omvat. De kaart vergelijkt de scenario-geometrie met de `bounds` uit TileJSON en meldt **Basiskaart dekt gebied niet** als die niet overeenkomen. Genereer in dat geval een nieuwe tegelset voor het benodigde gebied. Een andere style-URL kan zonder codewijziging worden ingesteld:
-
-**macOS/Linux:**
-
-```bash
-OPENMAPTILES_STYLE_URL="http://kaartserver:8081/styles/eigen-stijl/style.json" python3 app.py
-```
-
-**Windows (PowerShell):**
-
-```powershell
-$env:OPENMAPTILES_STYLE_URL = "http://kaartserver:8081/styles/eigen-stijl/style.json"
-.\.venv\Scripts\python.exe app.py
-```
-
-De PowerShell-omgevingsvariabele geldt voor de huidige terminalsessie. Vervang `kaartserver` door `127.0.0.1` als de tileserver op dezelfde computer draait en poort 8081 bereikbaar is.
-
-Wanneer de server niet bereikbaar is, meldt de interface **Basiskaart niet actief** en gebruikt zij automatisch een neutrale achtergrond. Measures en alerts blijven dan raadpleegbaar.
+De kaart vraagt de tegels van PDOK rechtstreeks op vanuit de browser. PDOK ziet daardoor welk kaartgebied wordt bekeken, maar krijgt geen projectgegevens.
 
 ## Inloggen, projecten en taal
 
@@ -187,12 +168,12 @@ In stap 3 kan onder **Dossierpaspoort** gestructureerde overdrachtsmetadata word
 
 De pagina **Dossier controleren** accepteert een eerder geëxporteerd ZIP-bestand van maximaal 200 MB. De server pakt dit tijdelijk en padveilig uit, controleert de dossierstructuur, het GeoPackage, recordaantallen, rapport en iedere SHA-256-hash en verwijdert de tijdelijke inhoud daarna. Het oorspronkelijke ZIP-bestand wordt niet gewijzigd of opgeslagen.
 
-Zie [docs/WERKINSTRUCTIE.md](docs/WERKINSTRUCTIE.md) voor QGIS/ArcGIS-gebruik, [docs/ZIP_PROCES.md](docs/ZIP_PROCES.md) voor de technische opbouw van het ZIP-dossier, [docs/BPMN.md](docs/BPMN.md) voor het BPMN-procesmodel, [docs/ONTWERP.md](docs/ONTWERP.md) voor ontwerpkeuzes en [docs/ACCEPTATIETEST.md](docs/ACCEPTATIETEST.md) voor de formele opleverproef met een echt Tygron-project.
+Zie [docs/WERKINSTRUCTIE.md](docs/WERKINSTRUCTIE.md) voor de werkinstructie voor gebruikers, [docs/BEHEER.md](docs/BEHEER.md) voor beheer op een server, [docs/ZIP_PROCES.md](docs/ZIP_PROCES.md) voor de technische opbouw van het ZIP-dossier, [docs/BPMN.md](docs/BPMN.md) voor het BPMN-procesmodel, [docs/ONTWERP.md](docs/ONTWERP.md) voor ontwerpkeuzes en [docs/ACCEPTATIETEST.md](docs/ACCEPTATIETEST.md) voor de formele opleverproef met een echt Tygron-project.
 
 ## Privacy en beheer
 
 - API-tokens worden alleen in het geheugen gebruikt en niet gelogd of gearchiveerd.
-- Exports staan lokaal in `exports/`; regel bewaartermijnen en toegangsrechten organisatorisch in.
+- Exports staan in `exports/` op de server en worden na 24 uur verwijderd (instelbaar met `SCENARIO_EXPORT_RETENTION_HOURS`). Alleen de browsersessie die een dossier maakte, kan het downloaden.
 - De demo is fictief en bevat geen persoonsgegevens.
 - Voor productie: plaats authenticatie vóór de webapp, gebruik HTTPS, schrijf naar een beheerd DMS/object store en sluit aan op provinciale selectielijsten en metadatastandaarden.
 

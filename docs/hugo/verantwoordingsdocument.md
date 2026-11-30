@@ -1,13 +1,13 @@
 # Verantwoordingsdocument
 
-**Gilde:** Iteratie 4/5 - Afgeronde deep-dive<br>
+**Gilde:** Iteratie 6 - Verantwoording beroepsproducten 1<br>
 **Student:** Hugo de Heus<br>
 **Studentnummer:** 1852688<br>
 **Project:** Dossiervorming Digitale Scenario's vanuit Digital Twin<br>
 **Opdrachtgever:** Provincie Utrecht<br>
-**Documentstatus:** Deep-dive afgerond met onderzoeksresultaten en eindadvies
+**Documentstatus:** Hoofdstuk 4 herschreven voor iteratie 6, peerreview ontvangen
 
-**Datum:** 28 oktober 2026
+**Datum:** 25 november 2026
 
 ## Inhoudsopgave
 
@@ -31,9 +31,15 @@
     * [3.6 Nadelen, onverwachte uitkomst en verantwoordelijkheid](#36-nadelen-onverwachte-uitkomst-en-verantwoordelijkheid)
     * [3.7 Mitigatie en besluitstatus](#37-mitigatie-en-besluitstatus)
 * [4. Verantwoording van opgeleverd werk](#4-verantwoording-van-opgeleverd-werk)
-    * [4.1 Criteria voor de beroepsproducten](#41-criteria-voor-de-beroepsproducten)
+    * [4.1 Criteria voor opgeleverd werk](#41-criteria-voor-opgeleverd-werk)
     * [4.2 Toepassing van curriculumkennis](#42-toepassing-van-curriculumkennis)
-    * [4.3 Bewijs en actuele status](#43-bewijs-en-actuele-status)
+    * [4.3 Aantonen dat het werk aan de criteria voldoet](#43-aantonen-dat-het-werk-aan-de-criteria-voldoet)
+        * [4.3.1 Product A: ERD voor dossierherkomst](#431-product-a-erd-voor-dossierherkomst)
+        * [4.3.2 Product B: exporteren in WGS 84 of RD New](#432-product-b-exporteren-in-wgs-84-of-rd-new)
+        * [4.3.3 Product C: testrapport WGS 84 en RD New](#433-product-c-testrapport-wgs-84-en-rd-new)
+        * [4.3.4 Product D: installatie- en ontwikkelaarsdocumentatie](#434-product-d-installatie--en-ontwikkelaarsdocumentatie)
+    * [4.4 Overzicht en verbeterpunten](#44-overzicht-en-verbeterpunten)
+    * [4.5 Actuele teststatus](#45-actuele-teststatus)
 * [5. Deep-dive: een duurzaam en controleerbaar GIS-dossier](#5-deep-dive-een-duurzaam-en-controleerbaar-gis-dossier)
     * [5.1 Hoofdvraag en antwoord](#51-hoofdvraag-en-antwoord)
     * [5.2 Context, afbakening en bewijs](#52-context-afbakening-en-bewijs)
@@ -43,7 +49,7 @@
     * [5.6 Onafhankelijke leesproef, bronnen en betrouwbaarheid](#56-onafhankelijke-leesproef-bronnen-en-betrouwbaarheid)
     * [5.7 Eindadvies en antwoord op de deelvragen](#57-eindadvies-en-antwoord-op-de-deelvragen)
     * [5.8 Afronding, reflectie en presentatie](#58-afronding-reflectie-en-presentatie)
-* [6. Peerreview en voorbereiding op gilde 2 en 3](#6-peerreview-en-voorbereiding-op-gilde-2-en-3)
+* [6. Peerreview en voorbereiding op de gildesessies](#6-peerreview-en-voorbereiding-op-de-gildesessies)
     * [6.1 Reviewplanning en status](#61-reviewplanning-en-status)
     * [6.2 Ontvangen feedback en verwerking](#62-ontvangen-feedback-en-verwerking)
         * [Reviewer 1 - Noa Dronkers](#reviewer-1---noa-dronkers)
@@ -55,6 +61,7 @@
     * [6.4 Omgaan met tegengestelde feedback](#64-omgaan-met-tegengestelde-feedback)
     * [6.5 Inbreng voor de discussie](#65-inbreng-voor-de-discussie)
     * [6.6 Gewenst professioneel gedrag](#66-gewenst-professioneel-gedrag)
+    * [6.7 Reviewronde iteratie 6](#67-reviewronde-iteratie-6)
 * [7. Eindstatus en overdracht](#7-eindstatus-en-overdracht)
 * [8. Bronnen en betrouwbaarheid](#8-bronnen-en-betrouwbaarheid)
 * [9. Bewijsregister binnen dit document](#9-bewijsregister-binnen-dit-document)
@@ -73,44 +80,53 @@ Multi-Criteria Decision Analysis (MCDA): alternatieven worden aan dezelfde crite
 gemotiveerd gewicht en scores worden gekoppeld aan bronnen, projectevidence en stakeholderbelangen. Daarnaast leg ik
 mijn deep-divekeuze voor iteratie 4 of 5 vast.
 
+Voor iteratie 6 is hoofdstuk 4 herschreven. Daarin toon ik per beroepsproduct uit Sprint 4 aan dat het werk voldoet aan
+kwaliteitscriteria uit het vakgebied, met fragmenten uit het werk zelf. De feedback van twee gildegenoten staat in
+paragraaf 6.7.
+
 ### 1.1 Leeswijzer
 
 - Hoofdstuk 2 beschrijft de projectoriëntatie.
 - Hoofdstuk 3 verantwoordt drie belangrijke keuzes met MCDA.
-- Hoofdstuk 4 koppelt het opgeleverde werk aan toetsbare criteria.
+- Hoofdstuk 4 toont met vakcriteria en fragmenten aan dat vier beroepsproducten uit Sprint 4 kwalitatief goed zijn.
 - Hoofdstuk 5 bevat de afgeronde deep-dive met meetresultaten, beperkingen en eindadvies.
-- Hoofdstuk 6 bevat het peerreviewproces en de verwerking van feedback.
+- Hoofdstuk 6 bevat het peerreviewproces en de verwerking van feedback. Paragraaf 6.7 hoort bij iteratie 6.
 - Hoofdstuk 8 maakt de gebruikte informatie herleidbaar.
 
 ### 1.2 Versiebeheer
 
-| Versie | Datum      | Iteratie | Wijziging                                                                                                                                                       |
-|--------|------------|----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 0.1    | 21-09-2026 | Gilde 1  | Eerste versie met projectoriëntatie, SDG-koppeling, keuzeverantwoording, beroepsproducten, deep-dive en actuele kwaliteitsbevinding                             |
-| 0.2    | 21-09-2026 | Gilde 2  | Gewogen MCDA voor ETL, dossierformaten en basiskaart. Stakeholderconflicten, gevoeligheidsanalyse, bronnenregister, deep-diveplan en reviewformulier toegevoegd |
-| 0.3    | 06-10-2026 | Gilde 2  | Feedback van Noa Dronkers en Jasper van Es verwerkt en de deep-dive verder afgebakend                                                                           |
-| 0.4    | 06-10-2026 | Gilde 2  | Docentfeedback verwerkt door scoreherleidbaarheid toe te voegen en een direct leesbare PDF als inlevervorm te kiezen                                            |
-| 0.5    | 06-10-2026 | Gilde 3  | Feedback van Sabrina Wor en Tjibbe van Ommeren geregistreerd                                                                                                    |
-| 0.6    | 27-10-2026 | Gilde 3  | Tweede feedbackronde verwerkt in de MCDA-onderbouwing, bronverwijzingen, begripsuitleg en deep-diveopzet                                                        |
-| 0.7    | 27-10-2026 | Gilde 4  | Deep-dive uitgewerkt met onderzoeksmethode, bronnenstrategie, urenplanning, relevantie, toetsbare resultaten en presentatieplan                                 |
-| 0.8 | 28-10-2026 | Gilde 4/5 | Deep-dive afgerond met drie proefpakketten, 90 meetruns, zes integriteitsproeven, GDAL-leesproef en eindadvies |
+| Versie | Datum      | Iteratie  | Wijziging                                                                                                                                                                        |
+|--------|------------|-----------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 0.1    | 21-09-2026 | Gilde 1   | Eerste versie met projectoriëntatie, SDG-koppeling, keuzeverantwoording, beroepsproducten, deep-dive en actuele kwaliteitsbevinding                                              |
+| 0.2    | 21-09-2026 | Gilde 2   | Gewogen MCDA voor ETL, dossierformaten en basiskaart. Stakeholderconflicten, gevoeligheidsanalyse, bronnenregister, deep-diveplan en reviewformulier toegevoegd                  |
+| 0.3    | 06-10-2026 | Gilde 2   | Feedback van Noa Dronkers en Jasper van Es verwerkt en de deep-dive verder afgebakend                                                                                            |
+| 0.4    | 06-10-2026 | Gilde 2   | Docentfeedback verwerkt door scoreherleidbaarheid toe te voegen en een direct leesbare PDF als inlevervorm te kiezen                                                             |
+| 0.5    | 06-10-2026 | Gilde 3   | Feedback van Sabrina Wor en Tjibbe van Ommeren geregistreerd                                                                                                                     |
+| 0.6    | 27-10-2026 | Gilde 3   | Tweede feedbackronde verwerkt in de MCDA-onderbouwing, bronverwijzingen, begripsuitleg en deep-diveopzet                                                                         |
+| 0.7    | 27-10-2026 | Gilde 4   | Deep-dive uitgewerkt met onderzoeksmethode, bronnenstrategie, urenplanning, relevantie, toetsbare resultaten en presentatieplan                                                  |
+| 0.8    | 28-10-2026 | Gilde 4/5 | Deep-dive afgerond met drie proefpakketten, 90 meetruns, zes integriteitsproeven, GDAL-leesproef en eindadvies                                                                   |
+| 0.9    | 25-11-2026 | Gilde 6   | Hoofdstuk 4 herschreven: vakcriteria met bronnen voor vier beroepsproducten uit Sprint 4, fragmenten met expliciete relatie per criterium, actuele teststatus en reviewronde 6.7 |
+| 1.0    | 25-11-2026 | Gilde 6   | Feedback van Alex Razzak en Shyrell Ellis letterlijk vastgelegd in 6.7, met per punt een actie voor Sprint 5                                                                     |
 
 Het project zelf gebruikt Git. De repository bevat commits vanaf 7 september 2026. Dit document wordt vanaf deze versie
 meegeleverd als projectbewijs.
 
 ### 1.3 Begrippenlijst
 
-| Begrip  | Betekenis binnen dit project                                                                 |
-|---------|----------------------------------------------------------------------------------------------|
-| API     | Technische koppeling waarmee de applicatie gegevens uit Tygron opvraagt                      |
-| CRS     | Coördinatenreferentiesysteem dat bepaalt hoe geografische coördinaten worden geïnterpreteerd |
-| DMS     | Documentmanagementsysteem voor het beheren en terugvinden van documenten en dossiers         |
-| ETL     | Extract, Transform, Load. Het ophalen, omzetten en opslaan van gegevens                      |
-| FME     | Commerciële software voor het transformeren en uitwisselen van data, waaronder GIS-data      |
-| GIS     | Geografisch informatiesysteem voor het beheren, analyseren en tonen van ruimtelijke gegevens |
-| MCDA    | Methode om alternatieven met meerdere gewogen criteria te vergelijken                        |
-| OGC     | Internationale organisatie die open standaarden voor geografische informatie beheert         |
-| SHA-256 | Hashfunctie waarmee kan worden gecontroleerd of een bestand na export is gewijzigd           |
+| Begrip  | Betekenis binnen dit project                                                                    |
+|---------|-------------------------------------------------------------------------------------------------|
+| API     | Technische koppeling waarmee de applicatie gegevens uit Tygron opvraagt                         |
+| EPSG    | Register met codes voor coördinatenstelsels, zoals EPSG:4326 voor WGS 84                        |
+| ERD     | Entity-relationship diagram: tekening van de gegevens in een systeem en hun onderlinge relaties |
+| CRS     | Coördinatenreferentiesysteem dat bepaalt hoe geografische coördinaten worden geïnterpreteerd    |
+| DMS     | Documentmanagementsysteem voor het beheren en terugvinden van documenten en dossiers            |
+| ETL     | Extract, Transform, Load. Het ophalen, omzetten en opslaan van gegevens                         |
+| FME     | Commerciële software voor het transformeren en uitwisselen van data, waaronder GIS-data         |
+| GIS     | Geografisch informatiesysteem voor het beheren, analyseren en tonen van ruimtelijke gegevens    |
+| MCDA    | Methode om alternatieven met meerdere gewogen criteria te vergelijken                           |
+| OGC     | Internationale organisatie die open standaarden voor geografische informatie beheert            |
+| RD New  | Amersfoort / RD New (EPSG:28992): het Nederlandse kaartstelsel met coördinaten in meters        |
+| SHA-256 | Hashfunctie waarmee kan worden gecontroleerd of een bestand na export is gewijzigd              |
 
 ## 2. Projectoriëntatie
 
@@ -404,7 +420,8 @@ MCDA-score
 toe.
 
 **Afbakening van snelheid.** Uitvoersnelheid is niet als criterium opgenomen, omdat geen benchmark
-met representatieve Tygron-data bestaat. De geïsoleerde demo-proef in paragraaf 5.4 is reproduceerbaar, maar meet geen productie-export. De [GDAL-documentatie](https://gdal.org/en/stable/drivers/vector/gpkg.html)
+met representatieve Tygron-data bestaat. De geïsoleerde demo-proef in paragraaf 5.4 is reproduceerbaar, maar meet geen
+productie-export. De [GDAL-documentatie](https://gdal.org/en/stable/drivers/vector/gpkg.html)
 beschrijft ondersteuning voor een RTree ruimtelijke index en rechtstreekse SQLite-query's. Dat maakt snelle ruimtelijke
 selectie technisch mogelijk, maar bewijst niet dat dit prototype sneller is dan de alternatieven. Voor een onderbouwde
 prestatiescore moeten dezelfde datasets en bewerkingen per formaat worden gemeten. Tot die test is snelheid geen reden
@@ -526,11 +543,86 @@ keuzes worden in hoofdstuk 4 en hoofdstuk 5 van dit document toegelicht.
 
 ## 4. Verantwoording van opgeleverd werk
 
-### 4.1 Criteria voor de beroepsproducten
+In dit hoofdstuk toon ik aan dat mijn opgeleverde werk uit Sprint 4 (9 tot en met 27 november 2026) voldoet aan
+kwaliteitscriteria uit het vakgebied. Ik behandel vier beroepsproducten: een ontwerp, een realisatie, een test en
+documentatie voor overdracht.
 
-Op basis van de opdracht hanteer ik de volgende criteria:
+Ik maak daarbij onderscheid tussen twee soorten criteria:
 
-| Beroepsproduct     | Criterium                                                                             |
+- **Acceptatiecriteria** komen van de opdrachtgever en het team. Ze staan op de Trello-kaarten als Definition of Done
+  en zeggen wat het product moet kunnen. Voorbeeld: "De gebruiker kan het GeoPackage exporteren in WGS 84 of RD New."
+- **Vakcriteria** komen uit standaarden, vakliteratuur en richtlijnen. Ze zeggen wanneer het product vakkundig goed
+  gemaakt is. Voorbeeld: "Een GeoPackage gebruikt in alle tabellen en in elke geometrie hetzelfde gedeclareerde CRS."
+
+Dit hoofdstuk gaat over de vakcriteria. Per beroepsproduct noem ik eerst de criteria met hun bron en leg ik uit waarom
+ze voor ScenarioDossier belangrijk zijn. Daarna laat ik per criterium een fragment uit mijn werk zien en leg ik de
+relatie expliciet uit. Ik sluit elk criterium af met een oordeel: **voldoet**, **voldoet deels** of **voldoet niet**.
+
+### 4.1 Criteria voor opgeleverd werk
+
+#### Gekozen beroepsproducten
+
+| Beroepsproduct                               | Soort      | Trello   | Wat ik heb opgeleverd                                                                  |
+|----------------------------------------------|------------|----------|----------------------------------------------------------------------------------------|
+| A. ERD voor dossierherkomst                  | Ontwerp    | #94      | Logisch datamodel met sleutels en cardinaliteiten, getoetst aan een demo-export        |
+| B. Exporteren in WGS 84 of RD New            | Realisatie | #98      | Python-code voor omrekenen, GeoPackage-schrijver, pakketcontrole en tests              |
+| C. Testrapport WGS 84 en RD New              | Test       | #81      | Herhaalbaar testrapport met referentiecoördinaten, QGIS-project en testbestanden       |
+| D. Installatie- en ontwikkelaarsdocumentatie | Overdracht | #83, #84 | README met installatie voor macOS en Windows en een handleiding om de code te wijzigen |
+
+De keuze tussen FME en Python (#92) is ook in Sprint 4 opgeleverd. Die keuze is in hoofdstuk 3 met MCDA verantwoord en
+behandel ik hier daarom niet opnieuw.
+
+#### Vakcriteria per beroepsproduct
+
+**A. ERD.** Bronnen: Chen (1976), Elmasri en Navathe (2016) en Moody en Shanks (1994).
+
+| Code | Criterium                                                                                                       | Waarom belangrijk voor ScenarioDossier                                                            |
+|------|-----------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
+| E1   | Elke entiteit heeft een primaire sleutel. Een afhankelijke entiteit krijgt een sleutel samen met haar eigenaar. | Een dossier moet later eenduidig naar één scenarioversie en één exportmoment te herleiden zijn.   |
+| E2   | Elke relatie heeft aan beide kanten een minimum en maximum (cardinaliteit en participatie).                     | Of een versie in meerdere dossiers mag voorkomen, bepaalt hoe een archivaris dossiers terugvindt. |
+| E3   | Elk attribuut staat bij de entiteit waarvan het afhangt, zonder herhaalde of afgeleide gegevens (3NF).          | Dubbele project- of scenarionamen in elk dossier kunnen uit elkaar gaan lopen.                    |
+| E4   | Het model is volledig en correct: het kan de informatievraag van de gebruiker beantwoorden.                     | Het ERD heeft alleen waarde als het met echte exportgegevens te vullen is.                        |
+| E5   | Het model is begrijpelijk: namen komen uit het domein en de notatie is consistent.                              | Informatiebeheerders en GIS-collega's van de provincie moeten het model kunnen lezen.             |
+
+**B. Exporteren in WGS 84 of RD New.** Bronnen: OGC GeoPackage Encoding Standard (OGC 12-128r19), RFC 7946, de
+pyproj-documentatie,
+ISO/IEC 25010:2023 en Shore (2004).
+
+| Code | Criterium                                                                                                                                                                          | Waarom belangrijk voor ScenarioDossier                                                                           |
+|------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------|
+| C1   | Een GeoPackage gebruikt één gedeclareerd CRS. Dat CRS staat in `gpkg_spatial_ref_sys` en is gelijk in `gpkg_contents`, `gpkg_geometry_columns` en in de header van elke geometrie. | QGIS en ArcGIS Pro lezen het CRS uit deze tabellen. Een tegenstrijdigheid geeft objecten op de verkeerde plek.   |
+| C2   | GeoJSON gebruikt altijd WGS 84 in de volgorde lengtegraad, breedtegraad en bevat geen `crs`-lid.                                                                                   | Andere GeoJSON-lezers gaan van WGS 84 uit. Een RD-bestand in GeoJSON zou zonder melding verkeerd worden gelezen. |
+| C3   | Een coördinaattransformatie legt de asvolgorde expliciet vast.                                                                                                                     | Volgens de EPSG-definitie is de asvolgorde van EPSG:4326 breedtegraad, lengtegraad. Dit is een bekende foutbron. |
+| C4   | Functionele juistheid: na omrekenen ligt elk hoekpunt binnen de vooraf afgesproken tolerantie op dezelfde plek.                                                                    | Een GIS-collega moet het dossier zonder correctie over de eigen RD-kaart kunnen leggen.                          |
+| C5   | Ongeldige invoer wordt direct geweigerd met een duidelijke melding ("fail fast"), in plaats van een fout dossier te maken.                                                         | Mijn test #81 liet zien dat een fout dossier eerst gewoon werd goedgekeurd.                                      |
+| C6   | Onderhoudbaarheid: de CRS-logica staat op één plek, wordt hergebruikt en is met automatische tests te controleren.                                                                 | Het team en later provinciaal beheer moeten de keten kunnen aanpassen zonder alle bestanden te doorzoeken.       |
+
+**C. Testrapport.** Bron: ISO/IEC/IEEE 29119-3:2021, de norm voor testdocumentatie.
+
+| Code | Criterium                                                                                           | Waarom belangrijk voor ScenarioDossier                                                              |
+|------|-----------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|
+| T1   | Testobject, doel en wat buiten de test valt staan expliciet beschreven.                             | De opdrachtgever moet zien voor welke situaties de conclusie wel en niet geldt.                     |
+| T2   | Elk testgeval heeft vooraf een verwachte uitkomst en een acceptatiegrens.                           | Zonder vooraf gekozen tolerantie kan ik achteraf elke afwijking goedpraten.                         |
+| T3   | Testomgeving, versies en testdata zijn vastgelegd.                                                  | De uitkomst van een CRS-transformatie hangt af van de PROJ-versie en de gekozen transformatieroute. |
+| T4   | Per testgeval staat de werkelijke uitkomst met bewijs, en de test is door een ander te herhalen.    | Een teamlid of GIS-collega moet de proef zonder mij opnieuw kunnen uitvoeren.                       |
+| T5   | Een afwijking wordt als incident vastgelegd met reproductiestappen, verwacht gedrag en een vervolg. | Een gevonden fout heeft pas waarde als die op het bord komt en wordt opgelost.                      |
+
+**D. Installatie- en ontwikkelaarsdocumentatie.** Bronnen: het Diátaxis-raamwerk (Procida), de Google developer
+documentation style guide en de docs-as-code-aanpak van Write the Docs.
+
+| Code | Criterium                                                                                                | Waarom belangrijk voor ScenarioDossier                                                                |
+|------|----------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------|
+| D1   | Elk document heeft één doel en past bij één documentatietype: handleiding, instructie, naslag of uitleg. | De lezer is een ontwikkelaar of beheerder van de provincie die het project na het semester overneemt. |
+| D2   | Een instructie begint bij de vraag van de lezer en niet bij de opbouw van de code.                       | Een nieuwe ontwikkelaar wil eerst weten waar hij iets aanpast.                                        |
+| D3   | Stappen zijn uitvoerbaar, in de goede volgorde, per platform en met een controleerbaar resultaat.        | De provincie werkt met Windows-laptops, het team ontwikkelt deels op macOS.                           |
+| D4   | De documentatie blijft gelijk aan de code, bij voorkeur met een automatische controle.                   | Verouderde documentatie over de API leidt tot fouten bij een volgende ontwikkelaar.                   |
+
+#### Onderscheid met de acceptatiecriteria
+
+De acceptatiecriteria van de opdracht gebruik ik als randvoorwaarde. Ze staan op de Trello-kaarten en sluiten aan op de
+opdracht in hoofdstuk 2:
+
+| Beroepsproduct     | Acceptatiecriterium van de opdracht                                                   |
 |--------------------|---------------------------------------------------------------------------------------|
 | Selectie-interface | Een gebruiker kan bron, project, scenario en individuele onderdelen kiezen            |
 | ETL-keten          | Overlays, indicatoren, measures en alerts worden gestructureerd verwerkt              |
@@ -539,52 +631,335 @@ Op basis van de opdracht hanteer ik de volgende criteria:
 | Validatie          | Structuur, aantallen en integriteit zijn technisch controleerbaar                     |
 | Werkinstructie     | Gebruikers kunnen het dossier openen in QGIS en ArcGIS Pro                            |
 | Demonstratie       | De volledige route is zonder betaald Tygron-account met demodata te tonen             |
+| Exportkeuze (#98)  | De gebruiker kan het GeoPackage exporteren in WGS 84 of RD New                        |
+| Installatie (#83)  | Twee teamleden die geen software developer zijn, kunnen het project draaien           |
+
+Een product kan aan de acceptatiecriteria voldoen en toch vakinhoudelijk zwak zijn. Andersom kan het vakkundig gemaakt
+zijn en toch niet doen wat de opdrachtgever vraagt. Daarom toets ik beide, maar verantwoord ik in 4.3 de vakcriteria.
 
 ### 4.2 Toepassing van curriculumkennis
 
-In het project pas ik de volgende kennisgebieden toe:
+In Sprint 4 heb ik de volgende kennis uit de opleiding toegepast:
 
-- **Requirementsanalyse:** de opdracht is vertaald naar scope, stakeholders, functionele eisen en acceptatiecriteria.
-- **Softwarearchitectuur:** bronextractie, selectie, export, validatie en presentatie zijn als afzonderlijke
-  verantwoordelijkheden opgezet.
-- **API-integratie:** de applicatie ondersteunt een actieve Tygron-sessie en het tijdelijk openen van een project via de
-  root-API.
-- **ETL en datamodellering:** bronrecords worden geselecteerd, genormaliseerd en naar meerdere doelvormen geschreven.
-- **GIS:** geometrie, CRS, GeoJSON, GeoPackage, GeoTIFF en kaartvisualisatie worden toegepast.
-- **Security en privacy:** secrets worden niet gearchiveerd of als requestbody gelogd. ZIP-paden worden bij controle
-  gevalideerd.
-- **Kwaliteitszorg:** unit- en integratietests, automatische inhoudsvalidatie en SHA-256-controles ondersteunen
-  verifieerbaarheid.
-- **UX en toegankelijkheid:** de interface gebruikt een taakgerichte driestappenflow, statusfeedback, toetsenbordfocus
-  en herkenbare provinciale vormgeving.
+- **Datamodellering.** Entiteiten, sleutels, cardinaliteiten en normalisatie in het ERD voor dossierherkomst (product
+  A).
+- **Softwarearchitectuur.** MVC met services. De CRS-logica heeft een eigen module die export, demo en controle
+  gebruiken. Dit is het DRY-principe (product B).
+- **Testen.** Testgevallen met verwachte uitkomst, positieve en negatieve tests, regressietests en een herhaalbaar
+  testrapport (product B en C).
+- **GIS en standaarden.** Coördinatenstelsels, transformaties, asvolgorde en de open standaarden GeoPackage en GeoJSON
+  (product B en C).
+- **Requirementsanalyse.** Onderscheid tussen acceptatiecriteria en vakcriteria, en tussen een functionele eis en een
+  kwaliteitseis uit ISO/IEC 25010 (paragraaf 4.1).
+- **Technisch schrijven.** Documentatie gericht op de lezer en zijn taak (product D).
+- **Security en privacy.** Secrets worden niet gearchiveerd of gelogd. ZIP-paden worden bij controle gevalideerd. Dit
+  was al in eerdere sprints gerealiseerd en is in Sprint 4 onveranderd gebleven.
 
-### 4.3 Bewijs en actuele status
+### 4.3 Aantonen dat het werk aan de criteria voldoet
 
-| Criterium                    | Bewijsvorm                                                      | Actuele beoordeling                                                                  |
-|------------------------------|-----------------------------------------------------------------|--------------------------------------------------------------------------------------|
-| Project- en scenarioselectie | Werkende gebruikersflow in het prototype                        | Geïmplementeerd voor demo, actieve sessie en Tygron-project                          |
-| Tygron-extractie             | Geautomatiseerde tests met nagebootste API-antwoorden           | API-gedrag is met testdata gecontroleerd. Echte projectacceptatie blijft nodig       |
-| Individuele selectie         | Tests van filters en stabiele selectiesleutels                  | Selectielogica is geautomatiseerd getest                                             |
-| Ruimtelijke preview          | Werkende kaart met zoek-, filter- en centreerfuncties           | MapLibre, laagfilters, zoeken en centreren zijn geïmplementeerd                      |
-| OpenMapTiles                 | Werkende lokale kaartbron en neutrale fallback in het prototype | De technische keuze en alternatieven zijn in paragraaf 3.5 verantwoord               |
-| ZIP-dossier                  | Procesdiagram en inhoudsbeschrijving in hoofdstuk 5             | Ontwerp is compleet, maar huidige GeoPackage-regressie blokkeert nieuwe exports      |
-| Validatie                    | Structuur-, telling- en hashcontrole in het prototype           | De drie controles zijn geïmplementeerd                                               |
-| GIS-gebruik                  | Geïsoleerde GeoPackage-proef en GDAL-leesrapport | GDAL herkent de lagen. QGIS-UI en ArcGIS Pro niet getest, dit begrenst de eindconclusie |
-| Acceptatie                   | Acceptatiecriteria en openstaande acties in hoofdstuk 7         | Criteria zijn opgesteld, maar nog niet formeel afgetekend                            |
+#### 4.3.1 Product A: ERD voor dossierherkomst
 
-De oorspronkelijke testbevinding van 21 september 2026 is op 28 oktober 2026 opnieuw gecontroleerd. De runner vond 11 testmethoden. De
-suite eindigde met 9 foutregistraties, waaronder vijf subtests voor demoscenario's. De fouten zijn terug te voeren op
-dezelfde GeoPackage-tabelregressie. De Tygron-clienttests en webselectietests slagen wel. Daarom beoordeel ik het
-prototype op dit moment als **functioneel ver gevorderd, maar niet releaseklaar**.
+Het ERD beschrijft hoe een exportdossier te herleiden is naar het project, het scenario en de versie waar het vandaan
+komt. Dit fragment toont de relaties en de entiteit met de samengestelde sleutel:
 
-Dit is relevante bewijslast: een verantwoordingsdocument moet niet alleen laten zien wat gebouwd is, maar ook welke
-kwaliteitsgrens nog niet wordt gehaald.
+```mermaid
+erDiagram
+    PROJECT ||--o{ SCENARIO: bevat
+    SCENARIO ||--|{ SCENARIOVERSIE: heeft
+    SCENARIOVERSIE ||--o{ EXPORTDOSSIER: levert
+    EXPORTDOSSIER ||--|| DOSSIERPASPOORT: bevat
+    EXPORTDOSSIER ||--o{ GEEXPORTEERD_ITEM: bevat
+
+    GEEXPORTEERD_ITEM {
+        uuid export_id PK, FK
+        string component_type PK
+        integer fid PK
+        string bron_item_id
+    }
+```
+
+*Fragment 1. Relaties en de entiteit GEEXPORTEERD_ITEM uit het ERD (docs/ERD_SCENARIODOSSIER.md).*
+
+<img src="../ERD-ScenarioDossier.svg" alt="Volledig ERD met de entiteiten Project, Scenario, Scenarioversie, Exportdossier, Dossierpaspoort en Geëxporteerd item, met sleutels en cardinaliteiten" style="display:block;max-width:100%;max-height:150mm;margin:0 auto;">
+
+*Fragment 1b. Het volledige ERD met alle entiteiten, sleutels en cardinaliteiten.*
+
+**E1 Sleutels. Voldoet.** Elke entiteit heeft een primaire sleutel. GEEXPORTEERD_ITEM is afhankelijk van het dossier
+waar het in zit. Daarom bestaat de sleutel uit `export_id` van het dossier, `component_type` en `fid`. Ik heb `fid`
+niet alleen als sleutel gekozen, omdat de toets liet zien dat `fid = 1` in elk van de vier GeoPackage-tabellen voorkomt.
+Alleen de combinatie is uniek. `bron_item_id` is geen sleutel, omdat Tygron dit veld niet altijd vult.
+
+**E2 Cardinaliteit. Voldoet.** Elke relatie heeft aan beide kanten een minimum en maximum in kraaienpootnotatie.
+`SCENARIOVERSIE ||--o{ EXPORTDOSSIER` betekent: een dossier hoort bij precies één versie, en een versie kan in nul of
+meer dossiers voorkomen. Dat laatste is een bewuste keuze. Een gebruiker kan van dezelfde versie een tweede dossier
+maken
+met een andere selectie.
+
+**E3 Normalisatie. Voldoet.** Projectnaam en scenarionaam staan alleen bij PROJECT en SCENARIO. Een dossier verwijst er
+via `versie_id` naar. Het DOSSIERPASPOORT is een aparte entiteit met een 1-op-1-relatie. Dat is geen redundantie: het
+paspoort bevat bestuurlijke gegevens zoals besluitstatus, die een informatiebeheerder los van de technische export
+beheert. In de huidige ZIP staan project- en scenarionaam wel in elk dossier. Dat is bewust: een dossier moet ook buiten
+een database leesbaar zijn. Het ERD beschrijft het logische model, de ZIP is een losstaande momentopname.
+
+**E4 Volledigheid en correctheid. Voldoet deels.** Ik heb het model getoetst met een echte demo-export van
+Merwedekanaalzone, scenario Groen & Gezond 2040:
+
+| Tabel        | Records | Met geometrie | Voorbeeld `item_id` bij `fid = 1`      |
+|--------------|--------:|--------------:|----------------------------------------|
+| `overlays`   |       5 |             0 | `11` · Hittestress gevoelstemperatuur  |
+| `indicators` |       6 |             0 | `21` · Inwoners binnen 300 m van groen |
+| `measures`   |       6 |             6 | `31` · Parklint langs kanaal           |
+| `alerts`     |       4 |             2 | `41` · Hittestress bij schoolplein     |
+
+*Fragment 2. Uitkomst van de toets op 16 november 2026. De validator gaf 20 van 20 geslaagde controles
+en `PRAGMA integrity_check` gaf `ok`.*
+
+Alle 21 records zijn met dossier, componenttype en `fid` uniek aan te wijzen, en hun `item_id` komt overeen met de
+bronbestanden. Voor SCENARIOVERSIE lukte dat niet: de export
+bevat alleen een scenariolabel en geen stabiele bronversie-ID. Het model is dus correct, maar de huidige export levert
+nog niet alle gegevens om het te vullen. Dat is de belangrijkste uitkomst van de toets. Ik heb dit als besluitvraag aan
+de opdrachtgever voorgelegd: moet een beheerder dezelfde historische Tygron-versie opnieuw kunnen opvragen, of volstaat
+een verifieerbare momentopname? De toets door een tweede teamlid staat nog open.
+
+**E5 Begrijpelijkheid. Voldoet.** De entiteiten hebben Nederlandse namen uit het domein van de provincie: project,
+scenario, dossierpaspoort. Bij elke relatie staat een werkwoord ("bevat", "heeft", "levert"), zodat de relatie als zin
+te lezen is. In het ERD-document staat een tabel die per relatie uitlegt welk veld in de huidige export erbij hoort.
+
+#### 4.3.2 Product B: exporteren in WGS 84 of RD New
+
+De gebruiker kan sinds Sprint 4 kiezen in welk coördinatenstelsel het GeoPackage wordt geschreven: WGS 84
+(EPSG:4326) of Amersfoort / RD New (EPSG:28992). RD New is het stelsel dat Nederlandse overheden voor kaarten gebruiken.
+
+```python
+if export_crs != WGS84:
+    crs = CRS.from_epsg(srs_id)
+    con.execute("INSERT INTO gpkg_spatial_ref_sys VALUES (?,?,?,?,?,?)",
+                (crs.name, srs_id, "EPSG", srs_id, crs.to_wkt("WKT1_GDAL"), crs.name))
+...
+(name, "features" if spatial else "attributes", name, f"Tygron {name}", srs_id if spatial else None)
+...
+(name, "geom", "GEOMETRY", srs_id, 0, 0)
+...
+blob = _gpkg_geometry(reproject_geometry(geom, WGS84, export_crs), srs_id) if geom else None
+```
+
+*Fragment 3. `scenario_dossier/exporting/geopackage.py`, regels 94–97, 120, 125 en 142.*
+
+**C1 Eén consistent CRS in het GeoPackage. Voldoet.** Fragment 3 laat zien dat één variabele, `srs_id`, op alle vier de
+plekken wordt gebruikt die de GeoPackage-standaard noemt: de definitie in `gpkg_spatial_ref_sys`, `gpkg_contents`,
+`gpkg_geometry_columns` en de header van elke geometrie. De definitie komt uit de EPSG-database van pyproj. Ik heb de
+WKT dus niet zelf getypt. De pakketcontrole kijkt dit ook na bij elk dossier, tot in de header van elke geometrie:
+
+```python
+headers = connection.execute(f'SELECT DISTINCT substr(geom, 1, 8) FROM "{table}" WHERE geom IS NOT NULL')
+for (header,) in headers:
+    if not isinstance(header, bytes) or len(header) != 8 or header[:2] != b"GP":
+        return False
+    endianness = "little" if header[3] & 1 else "big"
+    if int.from_bytes(header[4:8], endianness, signed=True) != expected:
+        return False
+```
+
+*Fragment 4. `scenario_dossier/validation.py`, regels 45–51.*
+
+Op 25 november 2026 heb ik dit opnieuw gecontroleerd met een export van de RD New-demo. Het GeoPackage bevat
+`('Amersfoort / RD New', 28992)` in `gpkg_spatial_ref_sys`, de laag `measures` heeft srs_id 28992 en de validator gaf
+21 van 21 geslaagde controles.
+
+**C2 GeoJSON altijd in WGS 84. Voldoet.**
+
+```python
+if not has_wgs84_coordinates(geom):
+    raise ValueError("Het scenario bevat ongeldige WGS 84-coördinaten.")
+spatial.append({key: value for key, value in feature(item).items() if key != "crs"})
+```
+
+*Fragment 5. `scenario_dossier/exporting/archive.py`, regels 86–88.*
+
+RFC 7946 schrijft voor dat GeoJSON WGS 84 gebruikt en heeft het `crs`-lid uit de oudere GeoJSON-versie geschrapt.
+Fragment 5 verwijdert dat lid en controleert of de coördinaten binnen de grenzen van WGS 84 vallen. Ook bij een export
+in
+RD New blijft GeoJSON in WGS 84. De test `test_rd_new_export_has_projected_geometries_and_wgs84_geojson` controleert dat
+`gis/measures.geojson` in een RD-export byte voor byte gelijk is aan die in een WGS 84-export. In de metadata staat
+`geojson_crs: EPSG:4326` apart van het GeoPackage-CRS, zodat een lezer niet hoeft te raden.
+
+**C3 Asvolgorde expliciet. Voldoet.**
+
+```python
+@cache
+def _transformer(source_crs: str, target_crs: str) -> Transformer:
+    return Transformer.from_crs(source_crs, target_crs, always_xy=True)
+```
+
+*Fragment 6. `scenario_dossier/coordinates.py`, regels 12–14.*
+
+`always_xy=True` zorgt ervoor dat pyproj altijd lengtegraad, breedtegraad en oost, noord gebruikt, zoals GIS-pakketten
+doen. Zonder deze instelling volgt pyproj de officiële EPSG-asvolgorde. Dan zou een punt in Utrecht met omgedraaide
+coördinaten in de Indische Oceaan uitkomen. Met `errcheck=True` (regel 28) geeft een mislukte transformatie een fout in
+plaats van een oneindige waarde.
+
+**C4 Functionele juistheid. Voldoet.** In het testrapport (product C) staan referentiecoördinaten die ik vooraf in QGIS
+heb berekend. Het Buurtzorgpunt hoort in RD New op 135.808,245 m · 455.263,000 m te liggen. In de export van
+25 november 2026 staat in de geometrie van het punt precies `135808.245, 455263.0`. Het verschil is 0,000 m bij een
+afgesproken tolerantie van 1,00 m. De integratietest controleert dit voor het punt, de lijn en het vlak:
+
+```python
+self.assertEqual(struct.unpack_from('<i', geometry, 4)[0], 28992)
+self.assertEqual(struct.unpack_from('<I', geometry, 9)[0], geometry_type)
+self.assertLess(math.dist(struct.unpack_from('<2d', geometry, offset), expected), 1.0)
+```
+
+*Fragment 7. `tests/test_flask_app.py`, regels 347–349.*
+
+**C5 Ongeldige invoer weigeren. Voldoet.** Mijn test #81 vond dat ruwe RD-coördinaten die als WGS 84 waren gelabeld,
+werden geëxporteerd én door de controle werden goedgekeurd. Na #98 gebeurt dat niet meer:
+
+- Een onbekend export-CRS, zoals EPSG:3857, wordt geweigerd met de melding "Kies WGS 84 of RD New als export-CRS."
+  De test controleert dat er dan geen ZIP-bestand ontstaat.
+- Coördinaten buiten WGS 84 stoppen de export met een melding (fragment 5).
+- De pakketcontrole keurt een bestaand dossier af als een punt RD-waarden in GeoJSON heeft. De test
+  `test_validator_checks_vector_crs_and_accepts_legacy_metadata` zet daarvoor het Buurtzorgpunt op
+  `[135808.245, 455263.000]` en verwacht een fout bij `gis/measures.geojson`.
+
+**C6 Onderhoudbaarheid. Voldoet.** Alle CRS-logica staat in `scenario_dossier/coordinates.py`, 59 regels. De module
+wordt gebruikt door de export (`archive.py` en `geopackage.py`), de demo (`demo_service.py`), de dossierservice en de
+pakketcontrole (`validation.py`). Een nieuw CRS toevoegen kan in de tabel `EXPORT_CRS` op één plek. Dezelfde controle
+`has_wgs84_coordinates` voorkomt een fout dossier bij de export en keurt een fout dossier af bij de controle. Bij een
+wijziging kan die niet op twee plekken uit elkaar gaan lopen. Er zijn drie tests voor de CRS-functionaliteit. Op
+25 november 2026 slaagden ze alle drie.
+
+#### 4.3.3 Product C: testrapport WGS 84 en RD New
+
+Het testrapport onderzoekt of objecten op de juiste plek blijven als GIS-gebruikers in RD New werken. Ik maakte het
+vóór de bouw van product B. De uitkomst bepaalde wat ik in product B moest bouwen.
+
+> De test gebruikt drie fictieve maatregelen uit **Merwedekanaalzone -> Groen & Gezond 2040**. De bron is GeoJSON met
+> WGS
+> 84 in lengtegraad, breedtegraad. Het QGIS-project gebruikt Amersfoort / RD New, EPSG:28992, met oost- en
+> noordcoördinaten in meters. De vooraf gekozen tolerantie voor afwijkingen tussen de proefbestanden is **1,00 m per
+> overeenkomstig hoekpunt**. De WGS 84-broncoördinaten vormen de referentie. Het zijn geen ingemeten controlepunten.
+
+*Fragment 8. Opzet van het testrapport (docs/CRS_TEST_WGS84_RD_NEW.md).*
+
+**T1 Doel en afbakening. Voldoet.** Fragment 8 beschrijft het testobject en de referentie. Het rapport sluit af met wat
+buiten de proef viel: "Live Tygron-data, rasters en nauwkeurigheid ten opzichte van ingemeten referentiepunten vielen
+buiten de gekozen proef." Een lezer weet dus dat de conclusie gaat over de consistentie tussen bestanden, niet over de
+absolute nauwkeurigheid in het veld.
+
+**T2 Verwachte uitkomst en acceptatiegrens. Voldoet deels.** De tolerantie van 1,00 m is vóór de test vastgelegd
+(fragment 8). Per geometrie staat een vooraf berekende referentie in RD New:
+
+| Geometrie                                        | Referentie uit WGS 84 (lon, lat) | Berekende referentie in RD New (x, y) |
+|--------------------------------------------------|----------------------------------|---------------------------------------|
+| Punt 33 · Buurtzorgpunt                          | 5,1072° · 52,0853°               | 135.808,245 m · 455.263,000 m         |
+| Lijn 32 · Doorfietsroute, eerste vertex          | 5,0998° · 52,0818°               | 135.299,502 m · 454.875,576 m         |
+| Vlak 31 · Parklint langs kanaal, eerste ringpunt | 5,1028° · 52,0830°               | 135.505,663 m · 455.008,277 m         |
+
+*Fragment 9. Referentiecoördinaten uit het testrapport.*
+
+Het deel dat ontbreekt: de zes proeven hebben een naam, maar geen eigen testgeval-ID. ISO/IEC/IEEE 29119-3 vraagt een
+unieke identificatie per testgeval. Bij een volgende versie nummer ik ze als CRS-01 tot en met CRS-06, zodat een
+incident naar één testgeval kan verwijzen.
+
+**T3 Testomgeving en testdata. Voldoet.** Het rapport legt vast: "De proef draaide in QGIS 3.44.14 met PROJ 9.8.1. QGIS
+koos voor `Inverse of Amersfoort to WGS 84 (4) + RD New`." Dat is belangrijk, omdat een andere PROJ-versie een andere
+transformatieroute kan kiezen. De testdata zijn fictieve demogegevens en staan met alle coördinaten in
+`referenties.json` in het testpakket.
+
+**T4 Werkelijke uitkomst en herhaalbaarheid. Voldoet.** Per proef staat de uitkomst met een meetwaarde, bijvoorbeeld:
+"De grootste afwijking ten opzichte van de RD-referentie was 0,000 m." Het rapport heeft een stappenplan "Proef
+herhalen" met vier stappen, het QGIS-project, beide GeoPackages en een startscript voor de negatieve varianten in een
+ZIP-bestand. Een teamlid kan de proef zonder mij herhalen.
+
+**T5 Afwijking als incident met vervolg. Voldoet.** De negatieve proef vond een echte fout:
+
+> De export accepteerde elk geval. Het dossier kreeg EPSG:4326 terwijl het punt de RD-waarden
+> `[135808.2453308353, 455262.9998146437]` hield. De validator keurde alle drie de archieven goed met 19/19 controles.
+
+*Fragment 10. Uitkomst van de negatieve proef in het testrapport.*
+
+Het rapport zet dit als vervolg op het bord, met reproductiestappen ("Reproduceer via stap 3 en 4 met de variant RD New
+zonder CRS") en het verwachte gedrag: een melding en een geblokkeerde export. Dit vervolg is in product B gebouwd en
+met een regressietest afgedekt (criterium C5). Het incident is dus van vondst tot oplossing te volgen.
+
+#### 4.3.4 Product D: installatie- en ontwikkelaarsdocumentatie
+
+Product D bestaat uit de README (installatie, #83) en `docs/CODE_WIJZIGEN.md` (code wijzigen, #84).
+
+| Wat wil je wijzigen?                    | Begin hier                                       |
+|-----------------------------------------|--------------------------------------------------|
+| Een Nederlandse of Engelse tekst        | `translations/nl.json` en `translations/en.json` |
+| De kaartpreview                         | `static/scenario-map.js`                         |
+| Welke bestanden in het dossier komen    | `scenario_dossier/exporting/archive.py`          |
+| Controles op een bestaand dossier       | `scenario_dossier/validation.py`                 |
+
+*Fragment 11. Vier van de zeventien rijen uit de tabel "Waar pas ik iets aan?" in docs/CODE_WIJZIGEN.md, weergegeven zoals de lezer ze ziet.*
+
+**D1 Eén doel en één type. Voldoet deels.** De README is een instructie om te installeren en te starten.
+`CODE_WIJZIGEN.md` is een instructie om de code te wijzigen, met vier uitgewerkte voorbeelden. Het onderdeel "De code
+lezen" in dat document is echter uitleg over MVC en DRY. Diátaxis raadt aan uitleg en instructie te scheiden, omdat een
+lezer die iets wil doen niet door achtergrond hoeft te lezen. Verbetering: "De code lezen" naar een apart document
+verplaatsen en vanuit de instructie ernaar verwijzen.
+
+**D2 Vanuit de vraag van de lezer. Voldoet.** Fragment 11 begint bij de vraag van de lezer ("Wat wil je wijzigen?") en
+niet bij de mappenstructuur. Het document opent met: "Begin met een kleine wijziging, bijvoorbeeld een tekst of een
+instelling." Een nieuwe ontwikkelaar hoeft zo niet eerst de hele architectuur te begrijpen.
+
+**D3 Uitvoerbare stappen per platform. Voldoet.** De README geeft de installatie apart voor macOS/Linux en Windows
+PowerShell, inclusief een oplossing als PowerShell activatiescripts blokkeert:
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe app.py
+```
+
+*Fragment 12. Installatie voor Windows in README.md.*
+
+Na de stappen noemt de README wat de lezer moet zien: "Open daarna http://127.0.0.1:8080." Ook de opdracht om de tests
+te draaien staat per platform in de README.
+
+**D4 Gelijk aan de code. Voldoet niet op 25 november 2026.** Het project heeft een automatische controle:
+`scripts/generate_api_models.py --check` vergelijkt `docs/API_MODELLEN.md` met de API-modellen in de code. Die controle
+is ook een test. Op 25 november gaf de controle "Werk de API-modellen bij: docs/API_MODELLEN.md" en faalde 1 van de 77
+tests. De oorzaak is opmaak: de tabellen in het bestand zijn na het genereren opnieuw uitgelijnd. Alleen de opmaak wijkt
+af. Het mechanisme werkt dus: het vindt een verschil dat met het oog niet te zien is. Het criterium is pas gehaald
+als het bestand opnieuw is gegenereerd en de controle weer slaagt. Daarnaast staat het acceptatiecriterium van #83 nog
+open: twee teamleden die geen software developer zijn, moeten de installatie nog uitproberen.
+
+### 4.4 Overzicht en verbeterpunten
+
+| Product          | Voldoet                | Voldoet deels | Voldoet niet | Belangrijkste verbeterpunt                                           |
+|------------------|------------------------|---------------|--------------|----------------------------------------------------------------------|
+| A. ERD           | E1, E2, E3, E5         | E4            |              | Stabiele bronversie-ID afspreken met de opdrachtgever en Tygron      |
+| B. Export en CRS | C1, C2, C3, C4, C5, C6 |               |              | De exportkeuze ook met een echt Tygron-project in RD New testen      |
+| C. Testrapport   | T1, T3, T4, T5         | T2            |              | Testgevallen een eigen ID geven                                      |
+| D. Documentatie  | D2, D3                 | D1            | D4           | API-documentatie opnieuw genereren en uitleg scheiden van instructie |
+
+De zwakke punten laat ik bewust zien. Een verantwoording die alleen laat zien wat goed is, is minder betrouwbaar.
+
+### 4.5 Actuele teststatus
+
+In oktober stond hier dat een regressie in de GeoPackage-tabellen nieuwe exports blokkeerde. Die regressie is opgelost.
+Op 25 november 2026 heb ik drie demo-exports gemaakt en via de normale controleroute gevalideerd:
+
+| Export                                    | GeoPackage-CRS | Controles | `PRAGMA integrity_check` |
+|-------------------------------------------|----------------|----------:|--------------------------|
+| Merwedekanaalzone · Groen & Gezond 2040   | EPSG:4326      |     22/22 | ok                       |
+| Merwedekanaalzone · RD New, export WGS 84 | EPSG:4326      |     21/21 | ok                       |
+| Merwedekanaalzone · RD New, export RD New | EPSG:28992     |     21/21 | ok                       |
+
+De volledige testsuite telt 77 tests. Daarvan slagen er 76. De test die faalt, is de documentatiecontrole uit criterium
+D4. Ik beoordeel het prototype daarom als **functioneel werkend voor de demoroute en de RD New-export, maar niet
+releaseklaar**. Een test met een echt Tygron-project in RD New, een praktijktest in ArcGIS Pro en de besluiten over de
+bronversie-ID en het beheer staan nog open.
 
 ## 5. Deep-dive: een duurzaam en controleerbaar GIS-dossier
 
 ### 5.1 Hoofdvraag en antwoord
 
-> Van Tygron-object naar duurzaam GIS-dossier: hoe combineer je open formaten, validatie en integriteitscontrole zonder betekenis te verliezen?
+> Van Tygron-object naar duurzaam GIS-dossier: hoe combineer je open formaten, validatie en integriteitscontrole zonder
+> betekenis te verliezen?
 
 Het antwoord is een combinatie van een open gegevenscontainer, behoud van broninformatie en dossiercontext, inhoudelijke
 controles en wijzigingsdetectie met een vertrouwde referentie. GeoPackage met bron-JSON en een SHA-256-manifest is mijn
@@ -613,11 +988,11 @@ Het onderzoek combineert brononderzoek, code-inspectie en uitgevoerde lokale exp
 Voor de formaatvergelijking zijn drie bestaande synthetische demo-objecten geselecteerd uit Merwedekanaalzone,
 scenario Groen & Gezond 2040:
 
-| Type | Object | Geteste kenmerken |
-|------|--------|--------------------|
-| Measure | 31, Parklint langs kanaal | Polygon, naam, status, beschrijving en kosten |
+| Type      | Object                              | Geteste kenmerken                                     |
+|-----------|-------------------------------------|-------------------------------------------------------|
+| Measure   | 31, Parklint langs kanaal           | Polygon, naam, status, beschrijving en kosten         |
 | Indicator | 21, Inwoners binnen 300 m van groen | Waarde 84,2, eenheid %, doelwaarde 75 en beschrijving |
-| Alert | 41, Hittestress bij schoolplein | Punt, naam, ernst, status en beschrijving |
+| Alert     | 41, Hittestress bij schoolplein     | Punt, naam, ernst, status en beschrijving             |
 
 Dit zijn demo-objecten, geen export uit een actueel Tygron-project. Het oudere dossier `test_hallo_20260905T230247Z.zip`
 diende afzonderlijk als referentie voor de proeven op de bestaande validator. Het bevat vier overlays, twee indicatoren,
@@ -630,11 +1005,11 @@ reproduceerbaarheid. Dit document bevat de relevante methode en uitkomsten zelf,
 
 De drie vergeleken proefpakketten zijn:
 
-| Alternatief | Inhoud |
-|-------------|--------|
-| A | GeoPackage met genormaliseerde velden, bestaande `source_json`-kolommen en dossiercontext |
-| B | Hetzelfde GeoPackage, aparte bron-JSON, contextbestand en SHA-256-manifest |
-| C | Bron-JSON, CSV, ruimtelijke GeoJSON, contextbestand en SHA-256-manifest |
+| Alternatief | Inhoud                                                                                    |
+|-------------|-------------------------------------------------------------------------------------------|
+| A           | GeoPackage met genormaliseerde velden, bestaande `source_json`-kolommen en dossiercontext |
+| B           | Hetzelfde GeoPackage, aparte bron-JSON, contextbestand en SHA-256-manifest                |
+| C           | Bron-JSON, CSV, ruimtelijke GeoJSON, contextbestand en SHA-256-manifest                   |
 
 Nieuwe exports uit de applicatie liepen vast. Daarom zijn A en B opgebouwd in een geïsoleerde proefopstelling op basis
 van de tabelstructuur uit het bestaande referentiedossier. De geselecteerde records zijn hierin opnieuw ingevoerd met
@@ -648,13 +1023,13 @@ De oorspronkelijke veldchecklist is gebruikt om de betekenis van de controles te
 bestond uit exacte vergelijking van de drie property-dictionaries, vergelijking van de twee geometrieblobs met de
 bronencoding en controle van de scenario-context. Bij C zijn de volledige bronobjecten teruggelezen en vergeleken.
 
-| Onderdeel | Controle en interpretatie |
-|-----------|----------------------------|
-| Identificatie, type, naam en beschrijving | Vergelijken van bronattributen en teruggelezen `source_json` of bron-JSON |
-| Waarde en eenheid | Indicatorwaarde, eenheid en overige attributen behouden in de bronrepresentatie |
-| Geometrie en CRS | Vergelijking met bronencoding en afzonderlijke GDAL-leesproef. Dit is geen volledige onafhankelijke geometrievalidatie |
-| Relaties | Alleen aanwezige bronattributen vergelijken. De fixture bevat geen uitgebreide relatiestructuur, dus geen algemene conclusie over relationele volledigheid |
-| Scenario-context | Dezelfde project-, scenario- en CRS-context meegeven en teruglezen |
+| Onderdeel                                 | Controle en interpretatie                                                                                                                                  |
+|-------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Identificatie, type, naam en beschrijving | Vergelijken van bronattributen en teruggelezen `source_json` of bron-JSON                                                                                  |
+| Waarde en eenheid                         | Indicatorwaarde, eenheid en overige attributen behouden in de bronrepresentatie                                                                            |
+| Geometrie en CRS                          | Vergelijking met bronencoding en afzonderlijke GDAL-leesproef. Dit is geen volledige onafhankelijke geometrievalidatie                                     |
+| Relaties                                  | Alleen aanwezige bronattributen vergelijken. De fixture bevat geen uitgebreide relatiestructuur, dus geen algemene conclusie over relationele volledigheid |
+| Scenario-context                          | Dezelfde project-, scenario- en CRS-context meegeven en teruglezen                                                                                         |
 
 Er is geen kunstmatige totaalscore van 20 punten toegekend. Daarvoor zou een onafhankelijk ingevuld formulier per veld
 nodig zijn. Een geslaagde dictionaryvergelijking bewijst behoud van de geteste bronattributen, maar niet hun
@@ -664,13 +1039,14 @@ domeininhoudelijke juistheid of gelijkwaardige zichtbaarheid in iedere GIS-gebru
 
 Per alternatief zijn vijf opwarmruns en dertig meetruns uitgevoerd. De tijd omvat het opbouwen en ZIP-verpakken van het
 proefpakket. De mediaan en interkwartielafstand zijn berekend uit de dertig meetruns. De volgorde was A, B, C. De
-testomgeving was macOS op ARM64 met Python 3.13.3. Cache-effecten en achtergrondbelasting zijn niet volledig uitgesloten.
+testomgeving was macOS op ARM64 met Python 3.13.3. Cache-effecten en achtergrondbelasting zijn niet volledig
+uitgesloten.
 
-| Alternatief | Teruggelezen informatie | Mediaan | Interkwartielafstand | Uitgepakt | ZIP |
-|-------------|--------------------------|--------:|---------------------:|---------:|----:|
-| A | 3/3 property-dictionaries, 2/2 geometrie-encodings en context gelijk | 1,305 ms | 0,325 ms | 53.248 bytes | 3.535 bytes |
-| B | 3/3 property-dictionaries, 2/2 geometrie-encodings en context gelijk | 2,675 ms | 0,239 ms | 55.170 bytes | 5.295 bytes |
-| C | 3/3 volledige bronobjecten gelijk | 2,771 ms | 0,203 ms | 4.044 bytes | 3.589 bytes |
+| Alternatief | Teruggelezen informatie                                              |  Mediaan | Interkwartielafstand |    Uitgepakt |         ZIP |
+|-------------|----------------------------------------------------------------------|---------:|---------------------:|-------------:|------------:|
+| A           | 3/3 property-dictionaries, 2/2 geometrie-encodings en context gelijk | 1,305 ms |             0,325 ms | 53.248 bytes | 3.535 bytes |
+| B           | 3/3 property-dictionaries, 2/2 geometrie-encodings en context gelijk | 2,675 ms |             0,239 ms | 55.170 bytes | 5.295 bytes |
+| C           | 3/3 volledige bronobjecten gelijk                                    | 2,771 ms |             0,203 ms |  4.044 bytes | 3.589 bytes |
 
 Alle drie de proefpakketten behouden de gecontroleerde broninformatie. Bij A en B staan aanvullende attributen zoals
 kosten en doelwaarde al in `source_json`. De hypothese dat alleen een genormaliseerd GeoPackage deze eigenschappen
@@ -688,13 +1064,13 @@ GeoPackage in het algemeen sneller is. Snelheid is daarom niet doorslaggevend in
 
 De bestaande validator is op zes gecontroleerde varianten van het referentiedossier uitgevoerd:
 
-| Proef | Uitkomst | Betekenis |
-|-------|----------|-----------|
-| Ongewijzigd dossier | Goedgekeurd, 19/19 controles | Positieve controle voor deze interne validator |
-| Bron-JSON gewijzigd, manifest gelijk | Afgekeurd, 18 goed en 1 fout | Afwijkende hash herkend |
-| README verwijderd | Afgekeurd, 18 goed en 1 fout | Ontbrekend bestand herkend |
-| Extra bestand toegevoegd | Afgekeurd, 18 goed en 1 fout | Niet-geregistreerd bestand herkend |
-| Bron-JSON en manifest opnieuw gemaakt | Goedgekeurd, 19/19 controles | Een intern consistent manifest bewijst geen authenticiteit |
+| Proef                                                | Uitkomst                     | Betekenis                                                                                             |
+|------------------------------------------------------|------------------------------|-------------------------------------------------------------------------------------------------------|
+| Ongewijzigd dossier                                  | Goedgekeurd, 19/19 controles | Positieve controle voor deze interne validator                                                        |
+| Bron-JSON gewijzigd, manifest gelijk                 | Afgekeurd, 18 goed en 1 fout | Afwijkende hash herkend                                                                               |
+| README verwijderd                                    | Afgekeurd, 18 goed en 1 fout | Ontbrekend bestand herkend                                                                            |
+| Extra bestand toegevoegd                             | Afgekeurd, 18 goed en 1 fout | Niet-geregistreerd bestand herkend                                                                    |
+| Bron-JSON en manifest opnieuw gemaakt                | Goedgekeurd, 19/19 controles | Een intern consistent manifest bewijst geen authenticiteit                                            |
 | Indicatorwaarde -999999 in bron-JSON, nieuw manifest | Goedgekeurd, 19/19 controles | De validator controleert geen inhoudelijke domeingeldigheid of exacte overeenkomst met het GeoPackage |
 
 De laatste proef houdt de aantallen gelijk, maar verandert een inhoudelijke waarde. Het bestaande GeoPackage blijft
@@ -722,18 +1098,19 @@ Met GDAL 3.13.3, geleverd bij de lokale QGIS-installatie, is `ogrinfo -ro -al -s
 het GeoPackage openen en rapporteerde één measure, één alert en één indicator. De twee ruimtelijke lagen werden
 herkend, inclusief hun geometriekolom en geografisch referentiestelsel.
 
-Dit is een onafhankelijke driverleesproef naast de eigen SQLite-controles. Het is geen test van de QGIS-gebruikersinterface,
+Dit is een onafhankelijke driverleesproef naast de eigen SQLite-controles. Het is geen test van de
+QGIS-gebruikersinterface,
 geen ArcGIS Pro-test en geen volledige OGC-conformiteitscontrole. Het onderzoek rapporteert deze beperkingen als
 afgeronde afbakening. Er wordt geen latere test beloofd om de conclusies alsnog geldig te maken.
 
-| Bron | Rol en kritische weging |
-|------|--------------------------|
-| [OGC GeoPackage-specificatie](https://docs.ogc.org/is/12-128r19/12-128r19.html) | Normatieve structuur en conventies. Bewijst geen correctheid van mijn implementatie |
-| [Nationaal Archief over geodata](https://www.nationaalarchief.nl/archiveren/kennisbank/geo-data) | Voorkeursformaten en preservation-overwegingen. Geen certificaat voor dit dossier |
-| [GDAL GeoPackage-driver](https://gdal.org/en/stable/drivers/vector/gpkg.html) | Driverfuncties en technische beperkingen. Ondersteuning blijft versiegebonden |
-| [ArcGIS Pro-documentatie](https://pro.arcgis.com/en/pro-app/latest/help/data/databases/work-with-sqlite-databases-in-arcgis-pro.htm) | Documenteerde productondersteuning. Geen vervanging van een zelf uitgevoerde ArcGIS-test |
-| [Python hashlib](https://docs.python.org/3/library/hashlib.html) | Werking van hashfuncties op bestandsbytes. Geen inhoudelijke domeincontrole |
-| Eigen experimenten | Direct bewijs voor de beschreven fixture en implementatie. Kleine steekproef en één testomgeving |
+| Bron                                                                                                                                 | Rol en kritische weging                                                                          |
+|--------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------|
+| [OGC GeoPackage-specificatie](https://docs.ogc.org/is/12-128r19/12-128r19.html)                                                      | Normatieve structuur en conventies. Bewijst geen correctheid van mijn implementatie              |
+| [Nationaal Archief over geodata](https://www.nationaalarchief.nl/archiveren/kennisbank/geo-data)                                     | Voorkeursformaten en preservation-overwegingen. Geen certificaat voor dit dossier                |
+| [GDAL GeoPackage-driver](https://gdal.org/en/stable/drivers/vector/gpkg.html)                                                        | Driverfuncties en technische beperkingen. Ondersteuning blijft versiegebonden                    |
+| [ArcGIS Pro-documentatie](https://pro.arcgis.com/en/pro-app/latest/help/data/databases/work-with-sqlite-databases-in-arcgis-pro.htm) | Documenteerde productondersteuning. Geen vervanging van een zelf uitgevoerde ArcGIS-test         |
+| [Python hashlib](https://docs.python.org/3/library/hashlib.html)                                                                     | Werking van hashfuncties op bestandsbytes. Geen inhoudelijke domeincontrole                      |
+| Eigen experimenten                                                                                                                   | Direct bewijs voor de beschreven fixture en implementatie. Kleine steekproef en één testomgeving |
 
 De schijnbare spanning tussen een interoperabele standaard, beschikbare validatietools en beperkte praktische
 validatieondersteuning ontstaat doordat de bronnen verschillende claims behandelen. De meetresultaten bevestigen dat
@@ -756,13 +1133,14 @@ Mijn definitieve advies aan het projectteam is **GeoPackage met bron-JSON, expli
 voor overdracht**, met het GeoPackage als primaire GIS-representatie en de bron als inspecteerbare referentie. Dit is
 een onderbouwd ontwerpbesluit, geen verklaring dat de huidige applicatie productierijp is.
 
-| Optie | Afweging in het eindadvies |
-|-------|----------------------------|
-| A | Behoudt de fixture en is compact als pakket. Valt af als volledige overdrachtsroute door het ontbreken van een apart manifest en de afhankelijkheid van databasegereedschap voor broninspectie |
-| B | Voorkeur voor overdracht. Combineert GIS-gebruik met los inspecteerbare broninformatie en bestandscontrole. Dubbele representaties vragen aantoonbare inhoudelijke vergelijking |
-| C | Geschikt als eenvoudige uitwissel- of fallbackroute. Valt af als primaire dossierstructuur doordat relaties en samenhang over bestanden zijn verdeeld. Geen empirisch bewijs dat C inhoudelijk slechter bewaart in deze kleine fixture |
+| Optie | Afweging in het eindadvies                                                                                                                                                                                                             |
+|-------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| A     | Behoudt de fixture en is compact als pakket. Valt af als volledige overdrachtsroute door het ontbreken van een apart manifest en de afhankelijkheid van databasegereedschap voor broninspectie                                         |
+| B     | Voorkeur voor overdracht. Combineert GIS-gebruik met los inspecteerbare broninformatie en bestandscontrole. Dubbele representaties vragen aantoonbare inhoudelijke vergelijking                                                        |
+| C     | Geschikt als eenvoudige uitwissel- of fallbackroute. Valt af als primaire dossierstructuur doordat relaties en samenhang over bestanden zijn verdeeld. Geen empirisch bewijs dat C inhoudelijk slechter bewaart in deze kleine fixture |
 
-Voor ingebruikname gelden vier acceptatievoorwaarden voor het projectteam: correcte aanmaak van niet-ruimtelijke tabellen,
+Voor ingebruikname gelden vier acceptatievoorwaarden voor het projectteam: correcte aanmaak van niet-ruimtelijke
+tabellen,
 vergelijking van waarden en relaties tussen representaties, expliciet ondersteunen of afwijzen van Z-coördinaten en een
 vertrouwde manifestreferentie voor de gewenste herkomstclaim. Deze voorwaarden volgen uit de gevonden fouten. Zij zijn
 geen extra werkzaamheden die in deze deep-dive als uitgevoerd worden voorgesteld.
@@ -787,21 +1165,21 @@ De presentatie behandelt het afgeronde onderzoek in dezelfde twaalf slides als d
 hoofdvraag staat direct na de titel. De bestaande secties zijn bijgewerkt naar methode, uitkomsten, beperkingen en
 eindadvies. Spreekpunten ondersteunen improvisatie, met uitleg van afkortingen in de begeleidende spiekbrief.
 
-| Slides | Onderdeel | Richttijd |
-|--------|-----------|----------:|
-| 1 en 2 | Onderwerp en hoofdvraag | 3 minuten |
-| 3 en 4 | Praktijkprobleem en afbakening | 4 minuten |
-| 5 en 6 | Alternatieven en geïsoleerde proefopstelling | 6 minuten |
-| 7 en 8 | Betekenisbehoud, exportfout en leesproef | 5 minuten |
-| 9 en 10 | Integriteitsproeven en bronnen | 6 minuten |
-| 11 en 12 | Metingen, beperkingen en eindadvies | 4 minuten |
-| Na slide 12 | Vragen | maximaal 5 minuten |
+| Slides      | Onderdeel                                    |          Richttijd |
+|-------------|----------------------------------------------|-------------------:|
+| 1 en 2      | Onderwerp en hoofdvraag                      |          3 minuten |
+| 3 en 4      | Praktijkprobleem en afbakening               |          4 minuten |
+| 5 en 6      | Alternatieven en geïsoleerde proefopstelling |          6 minuten |
+| 7 en 8      | Betekenisbehoud, exportfout en leesproef     |          5 minuten |
+| 9 en 10     | Integriteitsproeven en bronnen               |          6 minuten |
+| 11 en 12    | Metingen, beperkingen en eindadvies          |          4 minuten |
+| Na slide 12 | Vragen                                       | maximaal 5 minuten |
 
 De richttijd is 28 minuten inhoud plus maximaal 5 minuten vragen. Een proefpresentatie is nodig om de werkelijke duur
 vast te stellen, maar wordt niet als uitgevoerd geclaimd. Er staan geen ontbrekende resultaten of toekomstige
 onderzoeksstappen meer open binnen de gerapporteerde deep-dive.
 
-## 6. Peerreview en voorbereiding op gilde 2 en 3
+## 6. Peerreview en voorbereiding op de gildesessies
 
 ### 6.1 Reviewplanning en status
 
@@ -1021,6 +1399,125 @@ samenvatting te corrigeren. Ik doe zelf een voorstel voor verwerking, vraag of d
 groepsleden wanneer hun ervaring relevant is. Ook wanneer mijn eigen document niet besproken wordt, lees ik actief mee,
 stel ik verdiepende vragen en vat ik tussenresultaten samen.
 
+### 6.7 Reviewronde iteratie 6
+
+Voor iteratie 6 vraag ik twee gildegenoten om hoofdstuk 4 te beoordelen. Ik stuur hun dit document met de vragen
+hieronder en spreek een vaste reactietermijn af. Hun feedback neem ik letterlijk over. Daaronder leg ik per punt vast
+wat ik er in Sprint 5 mee doe. Hoofdstuk 4 is in deze versie nog niet aangepast op basis van deze feedback.
+
+| Reviewer      | Verzonden   | Reactie uiterlijk  | Gevraagde focus                             | Status   |
+|---------------|-------------|--------------------|---------------------------------------------|----------|
+| Alex Razzak   | 25 november | 25 november, 21.00 | Product A en B: ERD en code                 | Ontvangen |
+| Shyrell Ellis | 25 november | 25 november, 21.00 | Product C en D: testrapport en documentatie | Ontvangen |
+
+#### Vragen aan de reviewers
+
+Elke reviewer krijgt drie korte vragen over één deel van hoofdstuk 4.
+
+**Reviewer 1: paragraaf 4.3.1 en 4.3.2 (ERD en code)**
+
+1. Kijk naar fragment 1b, het ERD. Begrijp je zonder uitleg hoe een exportdossier aan een scenario vastzit? Zo niet, waar haak je af?
+2. Bij criterium E3 schrijf ik dat het dossierpaspoort een aparte entiteit mag zijn. Overtuigt mijn argument je? Ja of nee, en waarom?
+3. Kies één fragment uit 4.3.2. Zie je hoe het fragment bewijst dat het criterium klopt?
+
+**Reviewer 2: paragraaf 4.3.3 en 4.3.4 (testrapport en documentatie)**
+
+1. Lees fragment 8 en 9. Zou jij de test kunnen herhalen met alleen deze informatie? Wat mis je?
+2. Bij T2 en D4 geef ik mezelf "voldoet deels" en "voldoet niet". Vind je die oordelen eerlijk, te streng of te mild?
+3. Welk woord of welke zin in 4.3.3 of 4.3.4 is onduidelijk voor iemand die niet in het project zit?
+
+#### Feedback van reviewer 1 - Alex Razzak
+
+**Feedback (letterlijk):**
+
+> Antwoord op je drie feedbackvragen:
+>
+> 1. Ja, zonder uitleg kan ik in principe wel gelijk alle relaties aflijden. De primary en foreign keys zijn makkelijk te volgen, het enige wat voor mij persoonlijk even kijken was, was de cardinaliteit omdat ik even vergeten was wat de symbolen ook al weer betekende. Maar dat kon wel gelijk uit de tekst halen. Oftewel, het is goed te lezen. De relaties zijn goed te volgen.
+>
+> 2. Ik moest hier wel even over nadenken. In principe overschrijd je je criterium (E3) niet, sinds je geen dubbele (herhaalde) gegevens opslaat in tabel DOSSIERPASPOORT. En sinds je zegt dat het door een extern/ander persoon beheert moet kunnen worden, lijkt het voor mij een bewuste designkeuze te zijn. Het enige waar ik een overschrijding van E3 zou kunnen zijn is het stukje over de ZIP, maar als ik het goed begrijp bedoel je met 'momentopname' dat het een kopie is, en dus nooit aangepast wordt, waardoor het geen probleem zou moeten zijn.
+>
+> 3. Ik heb onder andere C2 en C3 bekeken en ja, het is goed te herleiden. Wat mij alleen kort even opviel was dat je in je uitleg van C2 zegt dat de volgorde van de coordinaten in een GeoJSON altijd [lengte, breedte] (of x,y) en dit niet gelijk te herleiden was van de code, maar dit werd in het codefragment van C3 gelijk duidelijk. Over het algemeen was elke codefragment duidelijk herleidbaar van de criteria.
+>
+> Algemene feedback
+>
+> - Document ziet er netjes uit. Criteria zijn goed en concreet opgesteld. Ik heb er eerlijk gezegd weinig aan te merken op wat ik gelezen heb.
+
+**Wat ik er in Sprint 5 mee doe:**
+
+| Punt van Alex                                                                    | Actie in Sprint 5                                                                                                                                                       |
+|----------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| De cardinaliteit in het ERD (fragment 1b) moest hij even nalezen in de tekst     | Bij fragment 1b een korte legenda van de kraaienpootnotatie zetten: wat "precies één", "nul of één" en "nul of meer" betekenen                                           |
+| E3: de scheiding is overtuigend, alleen "momentopname" bij de ZIP was even zoeken | In de toelichting bij E3 uitschrijven dat een momentopname een onveranderlijke kopie is. Zo is direct duidelijk waarom de ZIP geen dubbele opslag is die uit de pas kan lopen |
+| C2: de volgorde [lengte, breedte] is niet uit het C2-fragment te halen, wel uit C3 | Bij C2 verwijzen naar de regel in het C3-fragment waar `always_xy=True` staat, of die regel ook in het C2-fragment opnemen                                                |
+| Algemeen: netjes, criteria concreet                                               | Geen actie                                                                                                                                                              |
+
+#### Feedback van reviewer 2 - Shyrell Ellis
+
+**Feedback (letterlijk):**
+
+> Feedback gebaseerd op jou vragen:
+>
+> 1. Lees fragment 8 en 9. Zou jij de test kunnen herhalen met alleen deze informatie? Wat mis je?
+>
+> Afgeronde coördinaten. De WGS 84-waarden in fragment 9 hebben vier decimalen. Om meer precies te zijn met de berekeningen zou ik de volledige coördinaten gebruiken. Dat zal ook beter helpen om binnen jou tolerantie te rekenen.
+>
+> - Alleen het eerste punt van de lijn en het vlak. Je tolerantie geldt "per overeenkomstig hoekpunt", maar ik zie alleen het eerste punt. Hoe vaak komen de andere punten voor, en waar zijn zijn ze te vinden?
+> - Wat de zes proeven zijn. Fragment 8 noemt niet welke zes proeven je deed. Wat is positief, wat is negatief, en welke varianten zijn er?
+> - De stappen zie ik niet. Bij T4 schrijf je dat het rapport een stappenplan "Proef herhalen" heeft, met het QGIS-project, de GeoPackages en een startscript. Met die bestanden en de versies uit T3 lijkt de proef me goed herhaalbaar, maar in 4.3.3 zelf staan de stappen niet. Als ik gewoon de zelfde toegang heb als jou bij alles dan moet het wel lukken.
+>
+> 2. Bij T2 en D4 geef ik mezelf "voldoet deels" en "voldoet niet". Vind je dat eerlijk, te streng of te mild?
+>
+> T2 "voldoet deels": het oordeel vind ik terecht, maar de reden past niet goed bij het criterium. T2 gaat over een vooraf vastgelegde verwachte uitkomst en acceptatiegrens per testgeval, niet over het nummeren van testgevallen. Een ID maakt verwijzen makkelijker, maar dat past eerder bij T5, waar een incident naar een testgeval moet verwijzen. Het echte gat bij T2 zie ik bij de negatieve proef. Bij de positieve proeven staan de verwachte uitkomst (fragment 9) en de tolerantie (fragment 8) er duidelijk. Maar was "een melding en een geblokkeerde export" ook vóór de test vastgelegd? Dat verwachte gedrag noem je pas ná de fout, bij T5. Als het niet vooraf vastlag, is dát de reden voor "deels".
+>
+> - D4 "voldoet niet": ik vind dit te streng. D4 vraagt dat de documentatie gelijk is aan de code, bij voorkeur met een automatische controle. Die controle heb je, hij werkt, en de inhoud klopt; alleen de opmaak van de tabellen wijkt af. "Voldoet deels" lijkt me eerlijker, zoals je ook bij T2 en D1 doet. Het is ook één commando om op te lossen: genereer het bestand opnieuw vóór je inlevert, dan voldoet het gewoon.
+>
+> 3. Welk woord of welke zin in 4.3.3 of 4.3.4 is onduidelijk voor iemand die niet in het project zit?
+>
+> WGS 84, RD New en EPSG:28992: je gebruikt ze vanaf de eerste zin van 4.3.3, maar zonder uitleg. Eén zin is genoeg, bijvoorbeeld "WGS 84 is het wereldwijde stelsel in graden, RD New het Nederlandse stelsel in meters". (Het kan wel zo zijn dat het eerder in de document is uitgelegd maar ik heb mijn focus gelegd aan de specifieke pagina's)
+>
+> - GeoJSON: "de bron is GeoJSON" staat er zonder uitleg wat dat is.
+> - PROJ en "transformatieroute": de zin "Inverse of Amersfoort to WGS 84 (4) + RD New" is voor een buitenstaander niet te volgen. Leg in één zin uit wat die route doet.
+> - "Merwedekanaalzone -> Groen & Gezond 2040": het pijltje leest als een omzetting. Schrijf "Merwedekanaalzone, scenario Groen & Gezond 2040".
+> - MVC, DRY en Diátaxis: leg kort uit wat ze betekenen.
+
+**Wat ik er in Sprint 5 mee doe:**
+
+| Punt van Shyrell                                                      | Actie in Sprint 5                                                                                                                                                                         |
+|-----------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Fragment 9: WGS 84-coördinaten zijn afgerond op vier decimalen        | De coördinaten in fragment 9 met volledige precisie tonen, zodat iemand anders binnen de tolerantie kan narekenen                                                                         |
+| Fragment 9: alleen het eerste hoekpunt van lijn en vlak               | Verwijzen naar `referenties.json` in het testpakket, waar alle hoekpunten staan, en vermelden hoeveel er zijn vergeleken                                                                  |
+| Fragment 8: niet duidelijk welke zes proeven het zijn                 | Een korte tabel met de zes proeven toevoegen: naam, positief of negatief, en de variant                                                                                                   |
+| 4.3.3: de stappen om de proef te herhalen staan er niet               | De stappen van "Proef herhalen" uit het testrapport samengevat in 4.3.3 opnemen, met een verwijzing naar het volledige stappenplan                                                         |
+| T2: oordeel terecht, maar de reden past bij T5 en niet bij T2         | Nagaan in het testrapport en de Git-geschiedenis of de verwachte uitkomst van de negatieve proef vooraf vastlag. De reden bij T2 daarop aanpassen en het punt over unieke ID's naar T5 verplaatsen |
+| D4: "voldoet niet" is te streng, de inhoud klopt                      | `API_MODELLEN.md` opnieuw genereren, zodat de automatische controle slaagt, en D4 daarna opnieuw beoordelen. Tot die tijd blijft het oordeel staan, omdat de controle nu faalt            |
+| WGS 84, RD New, EPSG:28992 en GeoJSON worden niet uitgelegd in 4.3.3   | WGS 84 en GeoJSON toevoegen aan de begrippenlijst (1.3) en bij de eerste vermelding in 4.3.3 één zin uitleg geven                                                                          |
+| De PROJ-transformatieroute is niet te volgen                          | In één zin uitleggen wat de route doet: van WGS 84 naar het Nederlandse datum Amersfoort en daarna naar RD New-meters                                                                    |
+| "Merwedekanaalzone -> Groen & Gezond 2040" leest als een omzetting   | Overal vervangen door "Merwedekanaalzone, scenario Groen & Gezond 2040"                                                                                                                   |
+| MVC, DRY en Diátaxis worden niet uitgelegd                            | Toevoegen aan de begrippenlijst (1.3) en bij de eerste vermelding kort uitleggen                                                                                                          |
+
+Beide reviewers hebben de punten genoemd die ik vooraf als mogelijk verschil van inzicht had opgeschreven (hieronder). Bij
+E3 is Alex overtuigd, dus daar verandert de keuze niet. Bij D4 en T2 heeft Shyrell een ander standpunt dan ik. Dat
+neem ik mee in de acties hierboven.
+
+#### Punten waarover ik verschil van inzicht verwacht
+
+Ik heb vooraf nagedacht over punten waarop reviewers het mogelijk niet met mij eens zijn:
+
+- **Criterium E3.** Een reviewer kan zeggen dat het dossierpaspoort in dezelfde entiteit als het exportdossier hoort,
+  omdat de relatie 1-op-1 is. Mijn argument is het verschil in beheer: het paspoort is bestuurlijke informatie. Ik ben
+  bereid dit te veranderen als de reviewer laat zien dat de scheiding geen probleem oplost.
+- **Criterium D4.** Een reviewer kan vinden dat een verschil in opmaak geen "voldoet niet" verdient. Ik houd het oordeel
+  aan, omdat de automatische controle faalt. Een criterium is gehaald of niet.
+- **Criterium T2.** Een reviewer kan "voldoet deels" te streng vinden, omdat elke proef wel een naam heeft. De norm
+  vraagt
+  een unieke identificatie. Ik bespreek graag of een naam in de praktijk volstaat.
+- **ISO-normen als bron.** Een reviewer kan vragen of ik betaalde normen echt heb gelezen. In hoofdstuk 8 staat dat ik
+  de openbaar beschreven onderdelen heb gebruikt. Bij twijfel zoek ik een openbare bron die hetzelfde zegt.
+
+Als twee reviewers tegenstrijdige feedback geven, vat ik beide standpunten samen en zoek ik een verwerking waar beide
+mee
+kunnen leven, zoals in paragraaf 6.4.
+
 ## 7. Eindstatus en overdracht
 
 De deep-dive is afgesloten met een antwoord op de hoofdvraag en een definitief, voorwaardelijk ontwerp- en
@@ -1032,28 +1529,43 @@ herstellen, inhoudelijke overeenstemming tussen uitvoerformaten controleren, hoo
 de manifestreferentie passend beschermen. De huidige applicatie is niet productierijp. De synthetische fixture,
 de GDAL-leesproef en de afwezigheid van een ArcGIS Pro-praktijktest begrenzen de conclusies.
 
+**Stand na Sprint 4.** De eerste acceptatievoorwaarde is gehaald: de tabelregressie is hersteld en nieuwe exports
+worden weer goedgekeurd (paragraaf 4.5). De overige drie voorwaarden staan nog open.
+
 Stakeholdergewichten en formele archiefacceptatie zijn niet door het onderzoek gevalideerd. Dit zijn grenzen van het
 afgeronde advies, geen resultaten die alsnog worden verondersteld.
 
 ## 8. Bronnen en betrouwbaarheid
 
-| Bron                                                                                                                                                                                  | Type en betrouwbaarheid                                                 | Gebruik en beperking                                                                                  |
-|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------|
-| Projectopdracht zoals samengevat in hoofdstuk 2                                                                                                                                       | Primaire projectbron, hoog voor scope en gewenste uitkomst              | Beschrijft nog niet alle productie- en archiefeisen                                                   |
-| [GOV.UK MCDA manual](https://www.gov.uk/government/publications/multi-criteria-analysis-manual-for-making-government-policy)                                                          | Overheidsrichtlijn, hoog voor MCDA-proces                               | Publicatie is ouder en bepaalt niet mijn projectspecifieke scores                                     |
-| [OGC GeoPackage](https://www.geopackage.org/) en [normatieve specificatie](https://docs.ogc.org/is/12-128r19/12-128r19.html)                                                          | Primaire standaardbeheerder, zeer hoog voor formaatvereisten            | Bewijst niet dat mijn implementatie automatisch conform is                                            |
-| [Nationaal Archief - geo-data](https://www.nationaalarchief.nl/archiveren/kennisbank/geo-data)                                                                                        | Nederlandse overheidsnorm, zeer relevant voor duurzame toegankelijkheid | Organisatiespecifiek informatiebeleid blijft daarnaast nodig                                          |
-| [Nationaal Archief - selectiecriteria](https://www.nationaalarchief.nl/archiveren/kennisbank/selectiecriteria-voor-bestandsformaten)                                                  | Overheidsbron gebaseerd op preservation practice                        | Criteria gaan over formaatkeuze, niet over inhoudelijke dossierkwaliteit                              |
-| [Library of Congress - GeoPackage](https://www.loc.gov/preservation/digital/formats/fdd/fdd000520.shtml)                                                                              | Onafhankelijke preservation-analyse, hoog                               | Beschrijving heeft conceptstatus en is geen normatieve specificatie                                   |
-| [Safe Software - FME readers/writers](https://docs.safe.com/fme/2024.2/html/FME-Form-Documentation/FME-ReadersWriters/Format-List-All.htm) en [licentie](https://www.safe.com/legal/) | Primaire leveranciersbron, hoog voor producteigenschappen               | Commerciële leverancier heeft belang bij positieve productpresentatie                                 |
-| [Python Software Foundation](https://www.python.org/about/) en [unittest-documentatie](https://docs.python.org/3/library/unittest.html)                                               | Primaire projectdocumentatie, hoog voor licentie en testmogelijkheden   | Zegt niets over de kwaliteit van mijn eigen implementatie                                             |
-| [GDAL GeoPackage-driver](https://gdal.org/en/stable/drivers/vector/gpkg.html) en [driverlijst](https://gdal.org/en/stable/drivers/vector/index.html)                                  | Primaire technische documentatie, hoog voor driverfuncties              | Ondersteuning bewijst nog geen prestaties of foutloze interoperabiliteit                              |
-| [ArcGIS Pro GeoPackage-documentatie](https://pro.arcgis.com/en/pro-app/latest/help/projects/connect-to-a-database.htm)                                                                | Primaire leveranciersdocumentatie, hoog voor ArcGIS-ondersteuning       | Praktijktest in de beheerde provinciale versie blijft nodig                                           |
-| [OpenMapTiles-handleiding](https://openmaptiles.org/docs/generate/generate-openmaptiles/)                                                                                             | Primaire projectdocumentatie, hoog voor installatievereisten            | Benodigde opslag hangt af van gebied en zoomniveau                                                    |
-| [OpenStreetMap Tile Usage Policy](https://operations.osmfoundation.org/policies/tiles/)                                                                                               | Primaire gebruiksvoorwaarden, hoog voor publieke OSM-tegels             | Geldt niet automatisch voor andere publieke of commerciële aanbieders                                 |
-| Tygron API-documentatie                                                                                                                                                               | Primaire leveranciersdocumentatie                                       | Beschrijft API-gedrag, niet de volledigheid van mijn exportadapter                                    |
-| Geautomatiseerde projecttests                                                                                                                                                         | Direct empirisch bewijs voor de huidige codeversie                      | Dekking is beperkt. Mocks vervangen geen volledige praktijktest                                       |
-| Peerreviews                                                                                                                                                                           | Ervarings- en kwaliteitsbron vanuit medestudenten                       | Verwerkt voor leesbaarheid en onderbouwing. Geen vervanging voor specialistische stakeholdervalidatie |
+| Bron                                                                                                                                                                                             | Type en betrouwbaarheid                                                  | Gebruik en beperking                                                                                                                        |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
+| Projectopdracht zoals samengevat in hoofdstuk 2                                                                                                                                                  | Primaire projectbron, hoog voor scope en gewenste uitkomst               | Beschrijft nog niet alle productie- en archiefeisen                                                                                         |
+| [GOV.UK MCDA manual](https://www.gov.uk/government/publications/multi-criteria-analysis-manual-for-making-government-policy)                                                                     | Overheidsrichtlijn, hoog voor MCDA-proces                                | Publicatie is ouder en bepaalt niet mijn projectspecifieke scores                                                                           |
+| [OGC GeoPackage](https://www.geopackage.org/) en [normatieve specificatie](https://docs.ogc.org/is/12-128r19/12-128r19.html)                                                                     | Primaire standaardbeheerder, zeer hoog voor formaatvereisten             | Bewijst niet dat mijn implementatie automatisch conform is                                                                                  |
+| [Nationaal Archief - geo-data](https://www.nationaalarchief.nl/archiveren/kennisbank/geo-data)                                                                                                   | Nederlandse overheidsnorm, zeer relevant voor duurzame toegankelijkheid  | Organisatiespecifiek informatiebeleid blijft daarnaast nodig                                                                                |
+| [Nationaal Archief - selectiecriteria](https://www.nationaalarchief.nl/archiveren/kennisbank/selectiecriteria-voor-bestandsformaten)                                                             | Overheidsbron gebaseerd op preservation practice                         | Criteria gaan over formaatkeuze, niet over inhoudelijke dossierkwaliteit                                                                    |
+| [Library of Congress - GeoPackage](https://www.loc.gov/preservation/digital/formats/fdd/fdd000520.shtml)                                                                                         | Onafhankelijke preservation-analyse, hoog                                | Beschrijving heeft conceptstatus en is geen normatieve specificatie                                                                         |
+| [Safe Software - FME readers/writers](https://docs.safe.com/fme/2024.2/html/FME-Form-Documentation/FME-ReadersWriters/Format-List-All.htm) en [licentie](https://www.safe.com/legal/)            | Primaire leveranciersbron, hoog voor producteigenschappen                | Commerciële leverancier heeft belang bij positieve productpresentatie                                                                       |
+| [Python Software Foundation](https://www.python.org/about/) en [unittest-documentatie](https://docs.python.org/3/library/unittest.html)                                                          | Primaire projectdocumentatie, hoog voor licentie en testmogelijkheden    | Zegt niets over de kwaliteit van mijn eigen implementatie                                                                                   |
+| [GDAL GeoPackage-driver](https://gdal.org/en/stable/drivers/vector/gpkg.html) en [driverlijst](https://gdal.org/en/stable/drivers/vector/index.html)                                             | Primaire technische documentatie, hoog voor driverfuncties               | Ondersteuning bewijst nog geen prestaties of foutloze interoperabiliteit                                                                    |
+| [ArcGIS Pro GeoPackage-documentatie](https://pro.arcgis.com/en/pro-app/latest/help/projects/connect-to-a-database.htm)                                                                           | Primaire leveranciersdocumentatie, hoog voor ArcGIS-ondersteuning        | Praktijktest in de beheerde provinciale versie blijft nodig                                                                                 |
+| [OpenMapTiles-handleiding](https://openmaptiles.org/docs/generate/generate-openmaptiles/)                                                                                                        | Primaire projectdocumentatie, hoog voor installatievereisten             | Benodigde opslag hangt af van gebied en zoomniveau                                                                                          |
+| [OpenStreetMap Tile Usage Policy](https://operations.osmfoundation.org/policies/tiles/)                                                                                                          | Primaire gebruiksvoorwaarden, hoog voor publieke OSM-tegels              | Geldt niet automatisch voor andere publieke of commerciële aanbieders                                                                       |
+| Tygron API-documentatie                                                                                                                                                                          | Primaire leveranciersdocumentatie                                        | Beschrijft API-gedrag, niet de volledigheid van mijn exportadapter                                                                          |
+| Geautomatiseerde projecttests                                                                                                                                                                    | Direct empirisch bewijs voor de huidige codeversie                       | Dekking is beperkt. Mocks vervangen geen volledige praktijktest                                                                             |
+| Peerreviews                                                                                                                                                                                      | Ervarings- en kwaliteitsbron vanuit medestudenten                        | Verwerkt voor leesbaarheid en onderbouwing. Geen vervanging voor specialistische stakeholdervalidatie                                       |
+| Chen, P. P. (1976). The Entity-Relationship Model: Toward a Unified View of Data. *ACM Transactions on Database Systems*, 1(1), 9–36                                                             | Oorspronkelijk wetenschappelijk artikel, zeer hoog voor ER-begrippen     | Gebruikt voor criterium E2. De gebruikte kraaienpootnotatie is later ontstaan                                                               |
+| Elmasri, R. en Navathe, S. B. (2016). *Fundamentals of Database Systems* (7e druk). Pearson                                                                                                      | Standaardleerboek, hoog voor sleutels, zwakke entiteiten en normalisatie | Gebruikt voor E1 en E3. Algemene theorie, geen GIS- of archiefspecifieke eisen                                                              |
+| Moody, D. L. en Shanks, G. G. (1994). What makes a good data model? Evaluating the quality of entity relationship models. In *Entity-Relationship Approach — ER '94*, LNCS 881, 94–111. Springer | Wetenschappelijk artikel, hoog voor kwaliteit van datamodellen           | Gebruikt voor E4 en E5. Ik gebruik twee van de acht kwaliteitsfactoren                                                                      |
+| [OGC GeoPackage Encoding Standard](https://docs.ogc.org/is/12-128r19/12-128r19.html), onderdelen Spatial Reference Systems en Geometry Encoding                                                  | Normatieve standaard, zeer hoog                                          | Gebruikt voor C1. Mijn eigen controle toetst alleen de CRS-eisen, niet de hele standaard                                                    |
+| [RFC 7946, The GeoJSON Format, §4](https://www.rfc-editor.org/rfc/rfc7946#section-4)                                                                                                             | Normatieve internetstandaard van de IETF, zeer hoog                      | Gebruikt voor C2                                                                                                                            |
+| [pyproj Transformer](https://pyproj4.github.io/pyproj/stable/api/transformer.html) en [pyproj Gotchas](https://pyproj4.github.io/pyproj/stable/gotchas.html)                                     | Primaire documentatie van de gebruikte bibliotheek, hoog                 | Gebruikt voor C3. Beschrijft het gedrag van pyproj, niet van andere GIS-software                                                            |
+| ISO/IEC 25010:2023, Product quality model                                                                                                                                                        | Internationale norm, zeer hoog                                           | Gebruikt voor C4 en C6. De volledige norm is betaald. Ik gebruik de openbaar beschreven kwaliteitskenmerken                                 |
+| Shore, J. (2004). Fail Fast. *IEEE Software*, 21(5), 21–25                                                                                                                                       | Vakartikel in een tijdschrift met redactie, middel tot hoog              | Gebruikt voor C5. Een ontwerpprincipe, geen norm                                                                                            |
+| ISO/IEC/IEEE 29119-3:2021, Test documentation                                                                                                                                                    | Internationale norm, zeer hoog                                           | Gebruikt voor T1 tot en met T5. De volledige norm is betaald. Ik gebruik de openbaar beschreven onderdelen van testgeval en incidentrapport |
+| [Diátaxis](https://diataxis.fr/) (Procida)                                                                                                                                                       | Veelgebruikt raamwerk in de praktijk, hoog                               | Gebruikt voor D1 en D2. Geen formele norm                                                                                                   |
+| [Google developer documentation style guide](https://developers.google.com/style)                                                                                                                | Stijlgids van een grote softwareorganisatie, middel tot hoog             | Gebruikt voor D3. Geschreven voor Engelstalige documentatie                                                                                 |
+| [Write the Docs, Docs as Code](https://www.writethedocs.org/guide/docs-as-code/)                                                                                                                 | Praktijkgemeenschap van technisch schrijvers, middel                     | Gebruikt voor D4. Beschrijft een werkwijze, geen meetbare eis                                                                               |
 
 Ik heb leveranciersclaims waar mogelijk gecombineerd met onafhankelijke normen of uitvoerbare tests. Een score van 5
 wordt niet alleen op basis van marketingtekst toegekend. De MCDA blijft herzienbaar wanneer interviews, praktijktests of
@@ -1064,19 +1576,23 @@ nieuwe eisen andere informatie opleveren.
 Dit verantwoordingsdocument wordt als een zelfstandig document ingeleverd. Daarom verwijst het niet naar losse lokale
 bestanden. De relevante onderbouwing is als volgt in het document verwerkt:
 
-| Onderdeel                                                | Vindplaats in dit document     |
-|----------------------------------------------------------|--------------------------------|
-| Opdrachtomschrijving en probleemanalyse                  | Hoofdstuk 2                    |
-| Begrippen en afkortingen                                 | Paragraaf 1.3                  |
-| Stakeholders, randvoorwaarden en SDG                     | Hoofdstuk 2                    |
-| MCDA-tabellen en conclusies                              | Hoofdstuk 3                    |
-| Herleidbaarheid van MCDA-scores per criterium            | Paragraaf 3.3, 3.4 en 3.5      |
-| Risico's, technische realisatie en teststatus            | Hoofdstuk 3 en hoofdstuk 4     |
-| Procesdiagram en opbouw van het ZIP-dossier              | Hoofdstuk 5                    |
-| Keuze voor OpenMapTiles en alternatieven                 | Paragraaf 3.5                  |
-| Uitgevoerde GDAL-leesproef en grenzen van GIS-bewijs      | Paragraaf 4.3 en paragraaf 5.6 |
-| Meetresultaten, wijzigingsproeven en presentatieopbouw   | Paragraaf 5.4, 5.5 en 5.8     |
-| Peerreviewformulier en verwerking van feedback           | Hoofdstuk 6                    |
-| Acceptatiecriteria                                       | Paragraaf 4.1                  |
-| Eindstatus, overdracht en reflectie                       | Hoofdstuk 7                    |
-| Gebruikte externe bronnen en betrouwbaarheidsbeoordeling | Hoofdstuk 8                    |
+| Onderdeel                                                    | Vindplaats in dit document |
+|--------------------------------------------------------------|----------------------------|
+| Opdrachtomschrijving en probleemanalyse                      | Hoofdstuk 2                |
+| Begrippen en afkortingen                                     | Paragraaf 1.3              |
+| Stakeholders, randvoorwaarden en SDG                         | Hoofdstuk 2                |
+| MCDA-tabellen en conclusies                                  | Hoofdstuk 3                |
+| Herleidbaarheid van MCDA-scores per criterium                | Paragraaf 3.3, 3.4 en 3.5  |
+| Risico's, technische realisatie en teststatus                | Hoofdstuk 3 en hoofdstuk 4 |
+| Procesdiagram en opbouw van het ZIP-dossier                  | Hoofdstuk 5                |
+| Keuze voor OpenMapTiles en alternatieven                     | Paragraaf 3.5              |
+| Uitgevoerde GDAL-leesproef en grenzen van GIS-bewijs         | Paragraaf 5.6              |
+| Meetresultaten, wijzigingsproeven en presentatieopbouw       | Paragraaf 5.4, 5.5 en 5.8  |
+| Peerreviewformulier en verwerking van feedback               | Hoofdstuk 6                |
+| Acceptatiecriteria en het onderscheid met vakcriteria        | Paragraaf 4.1              |
+| Vakcriteria per beroepsproduct met bron                      | Paragraaf 4.1              |
+| Fragmenten uit ERD, code, tests, testrapport en documentatie | Paragraaf 4.3              |
+| Actuele exports en teststatus van 25 november 2026           | Paragraaf 4.5              |
+| Reviewronde iteratie 6                                       | Paragraaf 6.7              |
+| Eindstatus, overdracht en reflectie                          | Hoofdstuk 7                |
+| Gebruikte externe bronnen en betrouwbaarheidsbeoordeling     | Hoofdstuk 8                |

@@ -1,3 +1,4 @@
+import re
 from dataclasses import dataclass, field
 
 from ....coordinates import EXPORT_CRS, WGS84
@@ -42,6 +43,7 @@ class ExportRequest(InspectRequest):
     selected_items: dict[str, list[str]] | None = None
     rasters: bool = True
     export_crs: str = WGS84
+    job_id: str = ''
 
     @classmethod
     def from_dict(cls, value: dict) -> 'ExportRequest':
@@ -60,7 +62,22 @@ class ExportRequest(InspectRequest):
         export_crs = text(data, 'export_crs', WGS84)
         if export_crs not in EXPORT_CRS:
             raise ValueError('Kies WGS 84 of RD New als export-CRS.')
+        job_id = text(data, 'job_id')
+        if job_id and not re.fullmatch(r'[0-9a-f]{16,64}', job_id):
+            raise ValueError('Ongeldig veld: job_id.')
         return cls(**source.to_dict(), notes=text(data, 'notes')[:4000],
                    dossier=DossierDetails.from_dict(object_value(dossier)),
                    components=components, selected_items=selected,
-                   rasters=boolean(data, 'rasters', True), export_crs=export_crs)
+                   rasters=boolean(data, 'rasters', True), export_crs=export_crs, job_id=job_id)
+
+
+@dataclass(frozen=True)
+class ExportProgressRequest(JsonModel):
+    job_id: str
+
+    @classmethod
+    def from_dict(cls, value: dict) -> 'ExportProgressRequest':
+        job_id = text(object_value(value), 'job_id')
+        if not re.fullmatch(r'[0-9a-f]{16,64}', job_id):
+            raise ValueError('Ongeldig veld: job_id.')
+        return cls(job_id)

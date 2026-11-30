@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import sqlite3
 import tempfile
@@ -17,6 +16,7 @@ from typing import Any
 
 
 from .coordinates import EXPORT_CRS, WGS84, has_wgs84_coordinates
+from .exporting.data import sha256_file
 from .models.scenario.component_type import ComponentType
 
 COMPONENTS = tuple(ComponentType.values())
@@ -99,7 +99,7 @@ def _manifest_status(root: Path) -> tuple[bool, str]:
 
 
         for relative, digest in expected.items():
-            actual = hashlib.sha256((root / relative).read_bytes()).hexdigest()
+            actual = sha256_file(root / relative)
             if actual != digest:
                 return False, f"hash wijkt af voor {relative}"
 

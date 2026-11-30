@@ -98,3 +98,14 @@ class ExportResponse(JsonModel):
     download: str
     summary: ArchiveSummaryResponse
     ok: bool = True
+
+
+@dataclass(frozen=True)
+class ExportProgressResponse(JsonModel):
+    """De actieve exportstap. Status is running, done, failed of unknown."""
+
+    status: str
+    step: str
+    index: int
+    total: int
+    elapsed: int

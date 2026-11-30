@@ -27,7 +27,9 @@ export async function request(url, {
     if (!response.ok) {
         /** @type {Partial<import('./models/responses.js').ErrorResponse>} */
         const failure = await response.json().catch(() => ({}));
-        throw Error(failure.error || t('Het verzoek kon niet worden verwerkt.'));
+        const code = failure.code || `SD-HTTP-${response.status}`;
+        const message = failure.error || t('Het verzoek kon niet worden verwerkt.');
+        throw Object.assign(Error(`${message} (${t('foutcode')} ${code})`), {code});
     }
     if (responseType === 'text') return response.text();
     if (responseType === 'image') {

@@ -2,6 +2,11 @@
 
 from typing import Any
 
+from ...coordinates import has_wgs84_coordinates
+
+GEOMETRY_TYPES = {"Point", "MultiPoint", "LineString", "MultiLineString", "Polygon", "MultiPolygon",
+                  "GeometryCollection"}
+
 
 def _item_properties(item: dict[str, Any]) -> dict[str, Any]:
     if item.get("type") == "Feature":
@@ -9,12 +14,28 @@ def _item_properties(item: dict[str, Any]) -> dict[str, Any]:
     return item
 
 
+def _geometry(value: Any) -> dict[str, Any] | None:
+    """Geef alleen een bruikbare GeoJSON-geometrie in WGS 84 terug."""
+    if not isinstance(value, dict) or value.get("type") not in GEOMETRY_TYPES:
+        return None
+    try:
+        return value if has_wgs84_coordinates(value) else None
+    except (KeyError, TypeError):
+        return None
+
+
+def _with_location(alert: dict[str, Any], geometry: Any) -> dict[str, Any]:
+    if geometry := _geometry(geometry):
+        return {"type": "Feature", "geometry": geometry, "properties": alert}
+    return alert
+
+
 def _warning_alert(component: str, item: dict[str, Any]) -> dict[str, Any] | None:
     props = _item_properties(item)
     warning = props.get("warnings") or props.get("warning") or props.get("failText")
     if not warning:
         return None
-    return {
+    alert = {
         "id": f"{component}-{props.get('id', 'onbekend')}",
         "name": f"Waarschuwing bij {props.get('name', component)}",
         "severity": "warning",
@@ -22,6 +43,8 @@ def _warning_alert(component: str, item: dict[str, Any]) -> dict[str, Any] | Non
         "description": str(warning),
         "source": component,
     }
+    # Een waarschuwing bij een maatregel krijgt de locatie van die maatregel.
+    return _with_location(alert, item.get("geometry") if item.get("type") == "Feature" else None)
 
 
 def _panel_alert(panel: dict[str, Any]) -> dict[str, Any] | None:
@@ -39,7 +62,6 @@ def _panel_alert(panel: dict[str, Any]) -> dict[str, Any] | None:
         "source": "panels",
     }
 
-    geometry = props.get("point") or props.get("polygons")
-    if geometry:
-        return {"type": "Feature", "geometry": geometry, "properties": alert}
-    return alert
+    if panel.get("type") == "Feature":
+        return _with_location(alert, panel.get("geometry"))
+    return _with_location(alert, props.get("point") or props.get("polygons"))

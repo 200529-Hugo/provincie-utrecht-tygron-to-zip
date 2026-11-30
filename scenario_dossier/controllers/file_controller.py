@@ -9,8 +9,9 @@ from ..services.validation_service import ValidationService
 
 
 class FileController:
-    def __init__(self, export_dir, docs_dir):
+    def __init__(self, export_dir, docs_dir, retention=24 * 60 * 60):
         self.files = FileService(export_dir, docs_dir)
+        self.retention = retention
         self.validation = ValidationService()
 
     def download(self, payload: DownloadRequest) -> DownloadResponse:
@@ -18,6 +19,9 @@ class FileController:
             return DownloadResponse(self.files.archive(payload.name))
         except FileNotFoundError as error:
             raise NotFound() from error
+
+    def cleanup(self) -> list[str]:
+        return self.files.cleanup(self.retention)
 
     def validate(self, payload: ValidateArchiveRequest, language='nl') -> ValidateArchiveResponse:
         report = self.validation.validate_bytes(payload.data)

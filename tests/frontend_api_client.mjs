@@ -26,6 +26,12 @@ assert.deepEqual(redirects, ['/login']);
 await assert.rejects(jsonRequest('/api/auth/login', {}), /Invalid session token/);
 assert.equal(redirects.length, 1);
 
+nextResponse = {ok: false, status: 500, json: async () => ({error: 'Dossier maken is mislukt', code: 'SD-EXPORT-GEOPACKAGE-OSError'})};
+await assert.rejects(jsonRequest('/api/export', {}), error => error.code === 'SD-EXPORT-GEOPACKAGE-OSError'
+    && error.message === 'Dossier maken is mislukt (foutcode SD-EXPORT-GEOPACKAGE-OSError)');
+nextResponse = {ok: false, status: 504, json: async () => { throw new SyntaxError(); }};
+await assert.rejects(jsonRequest('/api/export', {}), error => error.code === 'SD-HTTP-504');
+
 nextResponse = {ok: true, status: 204};
 assert.equal(await request('/image', {responseType: 'image', optionalImage: true}), null);
 nextResponse = {ok: false, status: 502};

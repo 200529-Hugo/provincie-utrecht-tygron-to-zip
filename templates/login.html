@@ -7,8 +7,8 @@
 {{ workflow_steps(1) }}
 <main class="entry-shell login-shell">
     <section class="entry-intro">
-        {% call workflow_hero('login', 'ScenarioDossier', t('Van scenario naar een compleet dossier.')) %}
-            <p>{{ t('Bewaar de keuzes van vandaag voor de wereld van morgen. Selecteer, controleer en archiveer je Tygron-scenario.') }}</p>
+        {% call workflow_hero('login', 'ScenarioDossier', t("Tygron-scenario's vastleggen als controleerbaar dossier.")) %}
+            <p>{{ t('ScenarioDossier haalt een scenario uit Tygron op. Jij kiest welke overlays, indicatoren, maatregelen en alerts in het dossier komen. Het resultaat is een ZIP-bestand met JSON, CSV, GeoJSON, een GeoPackage en een HTML-rapport. Een SHA-256-manifest laat later zien of het dossier nog compleet en ongewijzigd is.') }}</p>
         {% endcall %}
     </section>
     <section class="entry-card" aria-labelledby="loginTitle">

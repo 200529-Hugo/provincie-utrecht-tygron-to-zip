@@ -294,7 +294,7 @@ class ApplicationTests(unittest.TestCase):
             gpkg.write_bytes(archive.read('gis/scenario.gpkg'))
         with closing(sqlite3.connect(gpkg)) as db:
             self.assertEqual(db.execute('SELECT table_name, srs_id FROM gpkg_geometry_columns').fetchall(),
-                             [('measures', 4326)])
+                             [('measures', 4326), ('alerts', 4326)])
             self.assertEqual(db.execute('SELECT item_id FROM measures').fetchall(), [('33',)])
         validated = self.client.post('/api/validate', data=archive_bytes, content_type='application/zip')
         self.assertEqual(validated.status_code, 200)
@@ -339,7 +339,8 @@ class ApplicationTests(unittest.TestCase):
         }
         with closing(sqlite3.connect(gpkg)) as db:
             self.assertEqual(db.execute("SELECT srs_id FROM gpkg_contents WHERE table_name='measures'").fetchone(), (28992,))
-            self.assertEqual(db.execute('SELECT srs_id FROM gpkg_geometry_columns').fetchall(), [(28992,)])
+            # Measures en alerts zijn altijd een kaartlaag in het gekozen CRS (Trello #111).
+            self.assertEqual(db.execute('SELECT srs_id FROM gpkg_geometry_columns').fetchall(), [(28992,), (28992,)])
             rows = db.execute('SELECT item_id, geom FROM measures').fetchall()
             self.assertEqual({key for key, _ in rows}, positions.keys())
             for key, geometry in rows:

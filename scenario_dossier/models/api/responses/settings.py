@@ -7,7 +7,11 @@ from .common import TextResponse
 
 @dataclass(frozen=True)
 class MapConfigResponse(JsonModel):
+    """De eigen vectorstijl en een openbare rasterondergrond als terugvaloptie."""
+
     style_url: str
+    fallback_tile_url: str = ''
+    fallback_attribution: str = ''
 
 
 @dataclass(frozen=True)

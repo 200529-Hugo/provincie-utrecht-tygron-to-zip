@@ -78,6 +78,16 @@
 /**
  * @typedef {Object} ErrorResponse
  * @property {string} error
+ * @property {string} code
+ */
+
+/**
+ * @typedef {Object} ExportProgressResponse
+ * @property {string} status
+ * @property {string} step
+ * @property {number} index
+ * @property {number} total
+ * @property {number} elapsed
  */
 
 /**
@@ -117,6 +127,8 @@
 /**
  * @typedef {Object} MapConfigResponse
  * @property {string} style_url
+ * @property {string} fallback_tile_url
+ * @property {string} fallback_attribution
  */
 
 /**
