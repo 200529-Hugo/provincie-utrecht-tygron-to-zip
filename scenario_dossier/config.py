@@ -32,5 +32,7 @@ def default_config():
             'FALLBACK_TILE_URL',
             'https://service.pdok.nl/brt/achtergrondkaart/wmts/v2_0/standaard/EPSG:3857/{z}/{x}/{y}.png'),
         'FALLBACK_TILE_ATTRIBUTION': os.environ.get(
-            'FALLBACK_TILE_ATTRIBUTION', 'Kaartgegevens © Kadaster, BRT-Achtergrondkaart via PDOK'),
+            'FALLBACK_TILE_ATTRIBUTION',
+            'Kaartgegevens © Kadaster, BRT-Achtergrondkaart via PDOK, '
+            '<a href="https://creativecommons.org/licenses/by/4.0/deed.nl" target="_blank" rel="noopener">CC BY 4.0</a>'),
     }

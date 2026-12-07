@@ -75,6 +75,14 @@ class StyleTests(unittest.TestCase):
         self.assertEqual([(item.get("value"), item.get("color"), item.get("label")) for item in items],
                          [("30.0", "#0000ff", "koel °C"), ("38.0", "#ff0000", "warm °C")])
 
+    def test_raster_style_reads_tygron_integer_colors_and_captions(self):
+        # Tygron codeert een kleur als ARGB-getal: -16777216 + r*65536 + g*256 + b.
+        qml = raster_style({"legend": [{"value": 0, "caption": "droog", "color": -16777216 + 255 * 256},
+                                       {"value": 10, "name": "nat", "color": -16777216 + 255}]})
+        items = ET.fromstring(qml.split(">", 1)[1]).findall(".//item")
+        self.assertEqual([(item.get("color"), item.get("label")) for item in items],
+                         [("#00ff00", "droog"), ("#0000ff", "nat")])
+
     def test_raster_style_without_legend_uses_min_and_max_or_is_skipped(self):
         qml = raster_style({"minValue": 0, "maxValue": 70})
         self.assertEqual(len(ET.fromstring(qml.split(">", 1)[1]).findall(".//item")), 8)

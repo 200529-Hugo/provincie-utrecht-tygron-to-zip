@@ -16,6 +16,7 @@ erDiagram
     SCENARIOVERSIE ||--o{ EXPORTDOSSIER: levert
     EXPORTDOSSIER ||--|| DOSSIERPASPOORT: bevat
     EXPORTDOSSIER ||--o{ GEEXPORTEERD_ITEM: bevat
+    GEEXPORTEERD_ITEM ||--o{ ITEM_ATTRIBUUT: heeft
 
     PROJECT {
         uuid project_id PK
@@ -52,6 +53,14 @@ erDiagram
         integer fid PK
         string bron_item_id
     }
+    ITEM_ATTRIBUUT {
+        uuid export_id PK, FK
+        string component_type PK, FK
+        integer fid PK, FK
+        string kolomnaam PK
+        string tygron_sleutel
+        string waarde
+    }
 ```
 
 Elk exportdossier legt precies één bronversie vast. Een vastgelegde versie kan in meerdere dossiers terechtkomen,
@@ -59,6 +68,13 @@ bijvoorbeeld bij een andere selectie. Elk dossier heeft één momentopname van h
 meer onderdelen bevatten. De samengestelde sleutel voor onderdelen combineert dossier-ID, componenttype en `fid`, omdat
 `fid` lokaal binnen een tabel wordt toegekend. `bron_item_id` kan leeg zijn. Bronreferenties moeten binnen de
 gedocumenteerde scope van hun bronsysteem worden gelezen.
+
+Een onderdeel heeft nul of meer **Tygron-attributen** (Trello: *Meer Tygron-attributen per object in het GeoPackage*).
+Logisch is dat de entiteit `ITEM_ATTRIBUUT`: per onderdeel een kolomnaam, de oorspronkelijke Tygron-sleutel en de
+waarde. In het GeoPackage staat ieder attribuut als eigen kolom in de tabel van de component, zodat QGIS het direct
+kan tonen en filteren. Dat zijn alle Tygron-eigenschappen zonder vaste kolom, zoals `cost`, `severity` of `target`,
+met maximaal 60 extra kolommen per tabel. Een kolomnaam die botst met een vaste kolom krijgt het voorvoegsel
+`tygron_`. De volledige bron blijft in `source_json`. Zie [ZIP_PROCES.md](ZIP_PROCES.md), paragraaf GeoPackage.
 
 ## Aansluiting op de huidige export
 

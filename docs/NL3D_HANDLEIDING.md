@@ -3,8 +3,9 @@
 Trello #116. Aanleiding: Hans van den Bosch (coördinerend GIS-specialist) vroeg om een handleiding voor het openen en
 gebruiken van een dossier in NL3D.
 
-**Status: concept.** De stappen komen uit de officiële documentatie en uit een korte proef op 29 november 2026. Of de
-objecten op de goede plek in de 3D-wereld verschijnen, is nog niet bevestigd (zie [Proef](#proef)).
+**Status: getest.** De stappen komen uit de officiële documentatie en uit proeven op 29 november en 7 december 2026.
+Op 7 december is bevestigd dat de measures op de goede plek liggen en dat NL3D hun eigenschappen toont
+(zie [Proef](#proef)).
 
 ## Wat is NL3D
 
@@ -53,8 +54,9 @@ Point, LineString en Polygon en hun Multi-varianten.
 4. Open het **Lagenpaneel** (tweede knop links). Elk bestand staat bovenaan als eigen laag, bijvoorbeeld
    `measures.geojson`.
 
-Volgens de documentatie kan het ook via het hoofdmenu: **Importeren > Uploaden vanaf deze computer**. In de versie van
-29 november 2026 (1.0.756) hebben we die menuoptie niet gevonden. Slepen werkte wel.
+Het kan ook zonder slepen: klik links op **Voeg toe** (plusteken) en kies in het paneel **Importeren** de optie
+**Uploaden vanaf deze computer**. Deze optie is getest in versie 1.0.875; in versie 1.0.756 was ze niet te vinden.
+Na het laden meldt NL3D rechtsboven dat het bestand is toegevoegd.
 
 ### 3. Naar het projectgebied gaan
 
@@ -62,6 +64,19 @@ Volgens de documentatie kan het ook via het hoofdmenu: **Importeren > Uploaden v
 2. Typ een adres, of vul de RD-coördinaten **X** en **Y** in. De RD-coördinaten van een object staan in de
    GeoPackage of zijn met QGIS af te lezen.
 3. Let op: de invoervelden reageren soms pas na een tweede klik. Controleer of de waarde in het juiste veld staat.
+4. De coördinaten zijn de positie van de camera, die schuin naar het noorden kijkt. Vul voor **Y** ongeveer 500 meter
+   minder in dan de Y van het object; dan ligt het object midden in beeld.
+5. Zet in het Lagenpaneel de laag **Gebouwen** uit (oogje) als gebouwen de objecten op het maaiveld verbergen.
+
+![measures.geojson in NL3D bij het Merwedekanaal, met de laag Gebouwen uit](afbeeldingen/nl3d/nl3d-measures-ligging.jpg)
+
+### Objectinformatie bekijken
+
+Klik op een object in de 3D-wereld. Het object wordt blauw gemarkeerd en het paneel **Eigenschappen** toont onder
+**Overige informatie** de velden uit het GeoJSON-bestand, zoals `id`, `name`, `status` en `cost`. Scroll in het paneel
+om alle velden te zien.
+
+![Eigenschappen van een geselecteerde maatregel in NL3D](afbeeldingen/nl3d/nl3d-objectinformatie.jpg)
 
 ### 4. Opmaak aanpassen
 
@@ -90,20 +105,25 @@ Gebruik voor de meetwaarden van overlays en indicatoren het dossierrapport of QG
 
 ## Proef
 
-Op 29 november 2026 is `measures.geojson` uit een demodossier (fictieve gegevens, zes objecten bij de Croeselaan in
-Utrecht) in NL3D versie 1.0.756 geladen. Het slepen is in de browser nagebootst.
+**29 november 2026, NL3D 1.0.756.** `measures.geojson` uit een demodossier (fictieve gegevens, zes objecten bij de
+Croeselaan in Utrecht) is geladen door het slepen in de browser na te bootsen. De laag verscheen in het Lagenpaneel,
+maar de objecten waren niet zichtbaar en de objectinformatie bleef leeg.
 
-- **Gelukt:** het bestand verscheen als laag in het Lagenpaneel.
-- **Gelukt:** het tabblad Stijling toont aparte kleuren voor polygonen, lijnen en punten, gelegd op het maaiveld.
-- **Niet bevestigd:** de objecten waren niet zichtbaar op de verwachte plek. Ook het uit- en aanzetten van de laag gaf
-  geen zichtbaar verschil. Mogelijk komt dat door de nagebootste sleepactie. Dit moet iemand met een echt bestand
-  opnieuw proberen.
-- **Niet zichtbaar:** het tabblad met objectinformatie gaf "geen informatie". Of NL3D de eigenschappen van een
-  GeoJSON-object toont, zoals naam, status en kosten, is niet bevestigd.
+**7 december 2026, NL3D 1.0.875.** Hetzelfde bestand (demodossier in WGS 84, `gis/measures.geojson`) is geladen via
+**Voeg toe > Uploaden vanaf deze computer**, met een echte bestandskeuze in Chrome.
 
-## Nog te doen
+- **Bevestigd:** de laag verschijnt in het Lagenpaneel en de objecten liggen op het maaiveld.
+- **Bevestigd: ligging.** Met de camera op RD X 135657, Y 454600 liggen de vlakken *Parklint langs kanaal* en
+  *Waterplein* tussen het Merwedekanaal en de Jaarbeurs, waar ze in ScenarioDossier en QGIS ook liggen. De Parklint
+  sluit aan op het kanaal.
+- **Bevestigd: objectinformatie.** Na een klik op de Parklint toont **Eigenschappen** `id` 31 en `name`
+  *Parklint langs kanaal*, gelijk aan het bronbestand.
+- De eerdere mislukking kwam waarschijnlijk door de nagebootste sleepactie en doordat de camera naar het noorden kijkt,
+  zodat objecten onder de camerapositie buiten beeld vallen.
 
-- Iemand die NL3D gebruikt, laat een echt `measures.geojson` in de viewer vallen en controleert of de objecten op de
-  goede plek liggen. Als dat niet zo is, onderzoeken of een `crs`-veld (EPSG:4326) helpt.
-- Nagaan of NL3D objectinformatie van GeoJSON toont.
-- Schermafbeeldingen toevoegen zodra de stappen bevestigd zijn.
+## Beperkingen
+
+- `alerts.geojson` heeft hetzelfde formaat en is volgens dezelfde stappen te laden, maar is in deze proef niet apart
+  geopend.
+- De proef gebruikte demodata, geen dossier van een live Tygron-project.
+- GeoPackage en GeoTIFF leest NL3D niet; zie de tabel bovenaan.

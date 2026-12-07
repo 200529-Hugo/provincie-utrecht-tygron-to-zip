@@ -88,6 +88,21 @@ class AlertLocationTests(unittest.TestCase):
         self.assertNotIn("geometry", _panel_alert(rd_panel))
         self.assertNotIn("geometry", _panel_alert({"id": 6, "attributes": {"ATTENTION": [1]}, "polygons": "POLYGON EMPTY"}))
 
+    def test_warning_on_a_json_record_keeps_its_geometry(self):
+        location = {"type": "Point", "coordinates": [5.1, 52.1]}
+        alert = _warning_alert("overlays", {"id": 8, "warnings": "Controleer", "geometry": location})
+        self.assertEqual(alert["geometry"], location)
+        self.assertEqual(alert["properties"]["id"], "overlays-8")
+
+    def test_panel_falls_back_to_a_usable_location(self):
+        location = {"type": "Polygon", "coordinates": [[[5.1, 52.1], [5.2, 52.1],
+                                                        [5.2, 52.2], [5.1, 52.1]]]}
+        panel = {"type": "Feature", "geometry": None,
+                 "properties": {"id": 8, "attributes": {"ATTENTION": [1]},
+                                "point": {"type": "Point", "coordinates": [135808.2, 455263.0]},
+                                "polygons": location}}
+        self.assertEqual(_panel_alert(panel)["geometry"], location)
+
     @patch("scenario_dossier.tygron._open_authenticated")
     def test_panels_are_requested_as_geojson_with_a_json_fallback(self, urlopen):
         def response(request, timeout=0):

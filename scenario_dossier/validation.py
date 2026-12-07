@@ -16,7 +16,7 @@ from typing import Any
 
 
 from .coordinates import EXPORT_CRS, WGS84, has_wgs84_coordinates
-from .exporting.data import sha256_file
+from .exporting.data import geometry, sha256_file
 from .models.scenario.component_type import ComponentType
 
 COMPONENTS = tuple(ComponentType.values())
@@ -146,6 +146,7 @@ def validate_dossier_directory(root: Path, check_manifest: bool = True) -> dict[
         record("metadata", False, f"niet leesbaar: {exc}")
 
 
+    spatial_counts: dict[str, int] = {}
     for component in COMPONENTS:
         source_path = root / "bron" / f"{component}.json"
         csv_path = root / "tabellen" / f"{component}.csv"
@@ -157,6 +158,8 @@ def validate_dossier_directory(root: Path, check_manifest: bool = True) -> dict[
             valid = isinstance(source, list) and (expected is None or len(source) == expected)
 
             record(f"bron/{component}.json", valid, f"{len(source) if isinstance(source, list) else 0} records")
+            if isinstance(source, list):
+                spatial_counts[component] = sum(bool(geometry(item)) for item in source)
 
 
         except Exception as exc:
@@ -167,11 +170,18 @@ def validate_dossier_directory(root: Path, check_manifest: bool = True) -> dict[
 
 
         geojson_path = root / "gis" / f"{component}.geojson"
+        if spatial_counts.get(component, 0) and not geojson_path.exists():
+            record(f"gis/{component}.geojson", False, "ruimtelijke bronrecords aanwezig, GeoJSON ontbreekt")
         if geojson_path.exists():
             try:
                 collection = json.loads(geojson_path.read_text(encoding="utf-8"))
-                valid = _is_wgs84_geojson(collection)
-                detail = f"{len(collection['features'])} features, WGS 84" if valid else "ongeldige WGS 84-geometrie"
+                valid_geometry = _is_wgs84_geojson(collection)
+                valid = (valid_geometry
+                         and len(collection["features"]) == spatial_counts.get(component))
+                detail = (f"{len(collection['features'])} features, WGS 84, "
+                          f"{spatial_counts.get(component)} verwacht uit de bron")
+                if not valid_geometry:
+                    detail = "ongeldige WGS 84-geometrie"
                 record(f"gis/{component}.geojson", valid, detail)
 
 
@@ -189,6 +199,9 @@ def validate_dossier_directory(root: Path, check_manifest: bool = True) -> dict[
             record("GeoPackage-header", application_id == 1196437808, f"application_id={application_id}")
 
             tables = {row[0] for row in connection.execute("SELECT table_name FROM gpkg_contents")}
+            feature_tables = {row[0] for row in connection.execute(
+                "SELECT table_name FROM gpkg_contents WHERE data_type='features'"
+            )}
 
             record("GeoPackage-tabellen", set(COMPONENTS).issubset(tables), ", ".join(sorted(tables)))
 
@@ -202,6 +215,12 @@ def validate_dossier_directory(root: Path, check_manifest: bool = True) -> dict[
                 expected = metadata.get("components", {}).get(component)
 
                 record(f"GeoPackage-{component}", expected is None or count == expected, f"{count} records")
+                if component in spatial_counts:
+                    spatial_count = (connection.execute(f'SELECT COUNT(geom) FROM "{component}"').fetchone()[0]
+                                     if component in feature_tables else 0)
+                    expected_spatial = spatial_counts[component]
+                    record(f"GeoPackage-{component}-geometrie", spatial_count == expected_spatial,
+                           f"{spatial_count} geometrieën, {expected_spatial} verwacht uit de bron")
 
 
     except Exception as exc:

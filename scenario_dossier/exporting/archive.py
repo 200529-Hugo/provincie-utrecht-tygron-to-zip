@@ -69,21 +69,32 @@ def build_archive(
                                                                    "features": spatial})
 
         with export_step("rasters", progress):
-            if raster_fetcher:
-                for overlay in selected["overlays"]:
-                    p = properties(overlay)
-                    if p.get("id") is None:
-                        continue
-                    try:
-                        content = raster_fetcher(int(p["id"]))
-                    except Exception as exc:
-                        export_warnings.append(f"GeoTIFF overlay {p['id']} niet opgehaald: {exc}")
-                        continue
-                    stem = f"overlay_{p['id']}_{slug(str(p.get('name', 'overlay')))}"
-                    (work / "rasters" / f"{stem}.tif").write_bytes(content)
-                    # QGIS leest een .qml met dezelfde naam automatisch als opmaak van het raster.
-                    if style := raster_style(p):
-                        (work / "rasters" / f"{stem}.qml").write_text(style, encoding="utf-8")
+            for overlay in selected["overlays"]:
+                p = properties(overlay)
+                label = f"Overlay {p.get('id', 'zonder ID')} ({p.get('name', 'onbenoemd')})"
+                if not geometry(overlay):
+                    export_warnings.append(
+                        f"{label}: alleen als tabelrecord in GeoPackage; de bron levert geen vectorgeometrie. "
+                        "Rasterlagen worden niet in GeoPackage ingebed omdat deze export geen "
+                        "GDAL-rasterondersteuning heeft. Beschikbare rasters staan afzonderlijk in rasters/."
+                    )
+                if not raster_fetcher:
+                    export_warnings.append(f"{label}: geen GeoTIFF opgehaald; rasterexport is uitgeschakeld "
+                                           "of deze bron biedt geen rasterdownload.")
+                    continue
+                if p.get("id") is None:
+                    export_warnings.append(f"{label}: geen GeoTIFF opgehaald omdat het overlay-ID ontbreekt.")
+                    continue
+                try:
+                    content = raster_fetcher(int(p["id"]))
+                except Exception as exc:
+                    export_warnings.append(f"GeoTIFF overlay {p['id']} niet opgehaald: {exc}")
+                    continue
+                stem = f"overlay_{p['id']}_{slug(str(p.get('name', 'overlay')))}"
+                (work / "rasters" / f"{stem}.tif").write_bytes(content)
+                # QGIS leest een .qml met dezelfde naam automatisch als opmaak van het raster.
+                if style := raster_style(p):
+                    (work / "rasters" / f"{stem}.qml").write_text(style, encoding="utf-8")
 
         with export_step("geopackage", progress):
             create_geopackage(work / "gis" / "scenario.gpkg", selected, export_crs)
@@ -171,9 +182,14 @@ def _readme(project, scenario, now, source_crs, export_crs) -> str:
         "1. Pak het ZIP-bestand uit en wijzig niets in de map, anders klopt het manifest niet meer.\n"
         f"2. Zet het project-CRS op {export_crs}.\n"
         "3. Sleep measures en alerts uit gis/scenario.gpkg naar de kaart. De opmaak laadt automatisch.\n"
-        "4. Overlays en indicators zijn tabellen zonder geometrie. Alle Tygron-eigenschappen staan in eigen kolommen.\n"
+        "4. Overlays en indicators zonder vectorgeometrie zijn tabellen. Alle Tygron-eigenschappen staan in eigen kolommen.\n"
         "5. Sleep een .tif uit rasters/ naar de kaart. Het .qml-bestand met dezelfde naam geeft de kleurenschaal.\n"
         "6. Sla eigen opmaak op in een QGIS-project buiten deze map.\n\n"
+        "OVERLAYS EN ALERTS\n"
+        "Alerts met locatie staan als vectorgeometrie in de laag alerts; alerts zonder locatie blijven tabelrecords.\n"
+        "Overlayrasters worden niet ingebed in het GeoPackage: deze export heeft geen GDAL-rasterondersteuning. "
+        "Gebruik de losse GeoTIFF-lagen. Per geselecteerde overlay vermelden metadata/exportlog.json en het "
+        "dossierrapport waarom een kaartlaag ontbreekt en of de rasterdownload is overgeslagen of mislukt.\n\n"
         "Open rapport/dossierrapport.html voor een leesbaar overzicht. "
         "Open gis/scenario.gpkg in QGIS of ArcGIS Pro. Zie de projectdocumentatie voor de volledige "
         "werkinstructie. Controleer metadata/manifest-sha256.txt om bestandsintegriteit vast te stellen.\n"

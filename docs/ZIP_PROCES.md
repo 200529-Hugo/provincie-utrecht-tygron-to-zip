@@ -205,7 +205,9 @@ minimaal één record geometrie heeft, anders een attributentabel.
 
 De tabel `layer_styles` bevat voor `measures` en `alerts` een standaardopmaak in QML (Trello #114). QGIS laadt die
 automatisch bij het openen van de laag. Naast iedere GeoTIFF in `rasters/` staat een `.qml`-bestand met de
-kleurenschaal van de overlay, op basis van de legenda of het minimum en maximum.
+kleurenschaal van de overlay, op basis van de legenda of het minimum en maximum. Tygron-kleuren (ARGB-getallen) en
+bijschriften uit de legenda worden overgenomen. De proef en het overzicht van wat wel en niet over te nemen is staan
+in [SYMBOLOGIE_PROEF.md](SYMBOLOGIE_PROEF.md).
 
 De geometrie wordt in WKB verpakt met een GeoPackage-header en SRS-ID 4326. Ondersteund zijn:
 
@@ -228,6 +230,11 @@ rasters/overlay_<id>_<overlaynaam>.tif
 Een mislukte rasterdownload breekt de export niet af. De fout wordt als waarschuwing toegevoegd aan
 `metadata/exportlog.json` en het HTML-rapport. Bij de demonstratie is geen raster-fetcher aanwezig en blijft `rasters/`
 leeg.
+
+Per geselecteerde overlay zonder vectorgeometrie staat in het exportlog en rapport dat alleen het tabelrecord in
+het GeoPackage is opgenomen. De export bevat geen GDAL-rasterondersteuning om rasterlagen in te bedden. Als geen
+raster-fetcher beschikbaar is of het overlay-ID ontbreekt, wordt ook het overslaan van de download vastgelegd.
+Het afwegingsrapport staat in [ONDERZOEK_RASTERS_GEOPACKAGE.md](ONDERZOEK_RASTERS_GEOPACKAGE.md).
 
 ## 8. Rapport, exportlog en README
 
@@ -252,10 +259,12 @@ Deze eerste controle beoordeelt:
 - aanwezigheid van gestructureerde dossier- en besluitgegevens.
 - leesbaarheid en recordaantallen van de vier bron-JSON-bestanden.
 - aanwezigheid van de vier niet-lege CSV-bestanden.
-- geldigheid van eventueel aanwezige GeoJSON FeatureCollections.
+- aanwezigheid van GeoJSON als de bron ruimtelijke records bevat, geldigheid van WGS 84-geometrie en overeenkomst
+  van het aantal features met de ruimtelijke bronrecords.
 - de GeoPackage-header.
 - aanwezigheid van de vier GeoPackage-tabellen.
 - overeenkomst tussen GeoPackage-aantallen en metadata.
+- overeenkomst tussen het aantal niet-lege geometrievelden per GeoPackage-component en de ruimtelijke bronrecords.
 - aanwezigheid van het zelfstandige HTML-rapport.
 
 Het resultaat wordt geschreven naar `metadata/validatierapport.json`. Als de status niet `goedgekeurd` is, werpt de

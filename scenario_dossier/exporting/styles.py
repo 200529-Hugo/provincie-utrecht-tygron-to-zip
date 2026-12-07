@@ -69,8 +69,15 @@ def vector_style(component: str) -> str:
 
 
 def _legend_color(entry: dict[str, Any]) -> str | None:
-    """Lees een kleur uit een legenda-item als die er is (#rrggbb, [r, g, b] of {r, g, b})."""
+    """Lees een kleur uit een legenda-item als die er is (#rrggbb, [r, g, b], {r, g, b} of een Tygron-getal).
+
+    Tygron slaat een kleur op als één ARGB-geheel getal, bijvoorbeeld -16777216 voor zwart
+    (https://support.tygron.com/wiki/Color). Alleen rood, groen en blauw worden gebruikt.
+    """
     color = entry.get("color")
+    if isinstance(color, int) and not isinstance(color, bool):
+        value = color & 0xFFFFFF
+        return f"{value >> 16 & 255},{value >> 8 & 255},{value & 255}"
     if isinstance(color, str) and len(color) in (7, 9) and color.startswith("#"):
         try:
             return ",".join(str(int(color[i:i + 2], 16)) for i in (1, 3, 5))
@@ -95,7 +102,8 @@ def raster_style(overlay: dict[str, Any]) -> str | None:
         legend.sort(key=lambda entry: entry["value"])
         for index, entry in enumerate(legend):
             ramp = _RAMP[round(index * (len(_RAMP) - 1) / max(len(legend) - 1, 1))]
-            stops.append((float(entry["value"]), _legend_color(entry) or ramp, str(entry.get("label") or entry["value"])))
+            label = entry.get("label") or entry.get("caption") or entry.get("name") or entry["value"]
+            stops.append((float(entry["value"]), _legend_color(entry) or ramp, str(label)))
     else:
         low, high = overlay.get("minValue"), overlay.get("maxValue")
         if not all(isinstance(value, (int, float)) for value in (low, high)) or low >= high:

@@ -6,8 +6,12 @@ import unittest
 import zipfile
 from contextlib import closing
 from pathlib import Path
+from unittest.mock import Mock, patch
 
 from scenario_dossier.exporter import build_archive, load_demo, slug
+from scenario_dossier.models import ScenarioData
+from scenario_dossier.services.scenario_service import ScenarioService
+from scenario_dossier.tygron import TygronClient
 from scenario_dossier.validation import validate_archive, validate_dossier_directory
 
 
@@ -145,6 +149,85 @@ class ExporterTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             archive, _ = build_archive(Path(tmp), "P", "S", {k: [] for k in ("overlays", "indicators", "measures", "alerts")})
             self.assertGreater(archive.stat().st_size, 0)
+
+    def test_selected_api_alerts_and_overlay_geometry_reach_the_geopackage(self):
+        """Gesimuleerde API-data: ophalen -> selectie -> pakket -> leesbare GIS-lagen."""
+        point = {"type": "Point", "coordinates": [5.1, 52.1]}
+        components = {
+            "overlays": [{"id": 1, "name": "Vlak", "geometry": point}, {"id": 2, "name": "Raster"}],
+            "indicators": [],
+            "measures": [{"type": "Feature", "geometry": point,
+                          "properties": {"id": 3, "name": "Park", "warnings": "Controleer park"}}],
+            "panels": [{"type": "Feature", "geometry": point,
+                        "properties": {"id": 4, "attributes": {"ATTENTION": [1]}}},
+                       {"id": 5, "attributes": {"ATTENTION": [1]}}],
+        }
+        with patch.object(TygronClient, "fetch_component", side_effect=lambda name, *args: components[name]):
+            data, warnings = TygronClient("https://engine.tygron.com", "test-token").fetch_all()
+        selected = ScenarioService().select(ScenarioData.from_dict(data), selected_items={
+            "overlays": ["id:1"], "alerts": ["id:measures-3", "id:panel-5"],
+        }).to_dict()
+        for crs, srs in (("EPSG:4326", 4326), ("EPSG:28992", 28992)):
+            with self.subTest(crs=crs), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                archive, _ = build_archive(root, "API-test", "Selectie", selected,
+                                           source="tygron", warnings=warnings, export_crs=crs)
+                with zipfile.ZipFile(archive) as package:
+                    package.extractall(root / "dossier")
+                with closing(sqlite3.connect(root / "dossier/gis/scenario.gpkg")) as con:
+                    alerts = con.execute("SELECT item_id, geom IS NOT NULL FROM alerts ORDER BY item_id").fetchall()
+                    self.assertEqual(alerts, [("measures-3", 1), ("panel-5", 0)])
+                    self.assertEqual(con.execute("SELECT item_id FROM overlays").fetchall(), [("1",)])
+                    self.assertEqual(con.execute("SELECT srs_id FROM gpkg_geometry_columns WHERE table_name='alerts'")
+                                     .fetchone(), (srs,))
+                self.assertEqual(validate_archive(archive)["status"], "goedgekeurd")
+
+    def test_each_nonspatial_overlay_has_an_explanation_in_the_dossier(self):
+        cases = ((None, "rasterexport is uitgeschakeld"),
+                 (Mock(side_effect=RuntimeError("niet beschikbaar")), "niet opgehaald"),
+                 (Mock(return_value=b"test-raster"), "rasters/"))
+        for fetcher, expected in cases:
+            with self.subTest(expected=expected), tempfile.TemporaryDirectory() as tmp:
+                data = {"overlays": [{"id": 11, "name": "Hitte", "minValue": 0, "maxValue": 40}]}
+                archive, _ = build_archive(Path(tmp), "P", "S", data, raster_fetcher=fetcher)
+                with zipfile.ZipFile(archive) as package:
+                    messages = json.loads(package.read("metadata/exportlog.json"))["warnings"]
+                    self.assertIn("Overlay 11 (Hitte): alleen als tabelrecord", messages[0])
+                    self.assertIn("GDAL-rasterondersteuning", messages[0])
+                    self.assertTrue(any(expected in message for message in messages))
+                    self.assertIn("GDAL-rasterondersteuning", package.read("rapport/dossierrapport.html").decode())
+                    if fetcher and not fetcher.side_effect:
+                        self.assertIn("rasters/overlay_11_hitte.tif", package.namelist())
+                        self.assertIn("rasters/overlay_11_hitte.qml", package.namelist())
+                self.assertEqual(validate_archive(archive)["status"], "goedgekeurd")
+
+    def test_validator_rejects_lost_alert_geometry_and_missing_geojson(self):
+        for defect in ("null_geometry", "attribute_table", "missing_geojson", "empty_geojson"):
+            with self.subTest(defect=defect), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                archive, _ = build_archive(root, "P", "S", self.scenario["data"])
+                with zipfile.ZipFile(archive) as package:
+                    package.extractall(root / "dossier")
+                dossier = root / "dossier"
+                if defect in ("null_geometry", "attribute_table"):
+                    with closing(sqlite3.connect(dossier / "gis/scenario.gpkg")) as con, con:
+                        if defect == "null_geometry":
+                            con.execute("UPDATE alerts SET geom=NULL")
+                        else:
+                            con.execute("DELETE FROM gpkg_geometry_columns WHERE table_name='alerts'")
+                            con.execute("UPDATE gpkg_contents SET data_type='attributes', srs_id=NULL "
+                                        "WHERE table_name='alerts'")
+                    expected = "GeoPackage-alerts-geometrie"
+                else:
+                    geojson = dossier / "gis/alerts.geojson"
+                    if defect == "missing_geojson":
+                        geojson.unlink()
+                    else:
+                        geojson.write_text('{"type":"FeatureCollection","features":[]}', encoding="utf-8")
+                    expected = "gis/alerts.geojson"
+                result = validate_dossier_directory(dossier, check_manifest=False)
+                self.assertEqual(result["status"], "afgekeurd")
+                self.assertIn(expected, [check["check"] for check in result["checks"] if check["status"] == "fout"])
 
     def test_every_demo_scenario_can_be_archived(self):
         demo = load_demo()

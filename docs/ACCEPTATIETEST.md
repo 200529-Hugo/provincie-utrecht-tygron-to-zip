@@ -23,6 +23,11 @@ applicatieversies en afwijkingen in het projectdossier.
 - [ ] GeoJSON-fallbackbestanden openen in QGIS.
 - [ ] Het GeoPackage opent zonder herstelmelding in de beheerde ArcGIS Pro-versie.
 - [ ] Eventuele GeoTIFF-bestanden openen en sluiten ruimtelijk aan.
+- [ ] Per geselecteerde overlay zonder vectorgeometrie verklaren exportlog en rapport waarom de kaartlaag niet in
+  het GeoPackage zit; een overgeslagen of mislukte rasterdownload is herkenbaar.
+
+Voor #111 zijn de code en offline proeven vastgelegd in [GEOPACKAGE_LAGEN_TEST.md](GEOPACKAGE_LAGEN_TEST.md).
+Dat rapport bevat geen geslaagde live acceptatieproef: die blijft met deze checklist uit te voeren.
 
 ## Archief- en beveiligingsproef
 

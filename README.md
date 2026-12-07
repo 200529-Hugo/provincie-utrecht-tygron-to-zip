@@ -80,7 +80,7 @@ De huidige tegels dekken het gebied rond Utrecht van 52,02 tot 52,14 °N. Voor e
 
 Een andere kaartserver gebruiken kan nog steeds met `OPENMAPTILES_STYLE_URL`. Die gaat dan voor de ingebouwde kaart.
 
-Ontbreekt de basiskaart of is die niet bereikbaar, dan gebruikt de kaart automatisch de openbare BRT-Achtergrondkaart van PDOK en meldt de interface **Openbare ondergrond actief**. Stel met `FALLBACK_TILE_URL` een andere XYZ-tegelbron in, of maak de variabele leeg om de terugvaloptie uit te zetten. Daarbij hoort `FALLBACK_TILE_ATTRIBUTION` voor de bronvermelding. Zonder terugvaloptie meldt de interface **Basiskaart niet actief** en gebruikt zij een neutrale achtergrond. Measures en alerts blijven in beide gevallen raadpleegbaar.
+Ontbreekt de basiskaart of is die niet bereikbaar, dan gebruikt de kaart automatisch de openbare BRT-Achtergrondkaart van PDOK en meldt de interface **Openbare ondergrond actief**. Stel met `FALLBACK_TILE_URL` een andere XYZ-tegelbron in, of maak de variabele leeg om de terugvaloptie uit te zetten. Daarbij hoort `FALLBACK_TILE_ATTRIBUTION` voor de bronvermelding. Zonder terugvaloptie meldt de interface **Basiskaart niet actief** en gebruikt zij een neutrale achtergrond. Measures en alerts blijven in beide gevallen raadpleegbaar. De keuze voor PDOK en de gebruiksvoorwaarden (CC BY 4.0, naamsvermelding Kadaster) staan in [ONDERGROND_TERUGVAL.md](docs/ONDERGROND_TERUGVAL.md).
 
 De kaart vraagt de tegels van PDOK rechtstreeks op vanuit de browser. PDOK ziet daardoor welk kaartgebied wordt bekeken, maar krijgt geen projectgegevens.
 
@@ -161,6 +161,12 @@ project_scenario_YYYYMMDDTHHMMSSZ.zip
 ```
 
 Het GeoPackage bevat de tabellen `overlays`, `indicators`, `measures` en `alerts`. Kies bij **Dossiergegevens -> GIS-uitvoer** WGS 84 (EPSG:4326, standaard) of RD New (EPSG:28992) voor de ruimtelijke lagen in het GeoPackage. GeoJSON gebruikt WGS 84 en GeoTIFF behoudt het ontvangen raster-CRS. In `metadata/dossier.json` staan het bron-CRS (`source_crs`), GeoPackage-CRS (`crs`) en GeoJSON-CRS (`geojson_crs`). Bij live Tygron-gegevens kan het oorspronkelijke project-CRS onbekend zijn. De app ontvangt de vectorgeometrie daar in WGS 84. Het HTML-rapport toont de CRS-keuzes en de validator controleert de vectorbestanden. [GeoJSON-specificatie](https://www.rfc-editor.org/rfc/rfc7946#section-4)
+
+`alerts` is altijd een vectorlaag; records zonder locatie blijven daarin zonder geometrie staan. Een overlay zonder
+vectorgeometrie staat als tabelrecord in het GeoPackage. Rasteroverlays blijven losse GeoTIFF-lagen: de export heeft
+geen GDAL-ondersteuning om rasters in het GeoPackage in te bedden. Het exportlog en HTML-rapport geven per geselecteerde
+overlay zonder vectorgeometrie deze reden en melden ontbrekende of overgeslagen rasterdownloads. Zie het
+[onderzoek en testrapport voor de ontbrekende lagen](docs/GEOPACKAGE_LAGEN_TEST.md). De live acceptatieproef staat nog open.
 
 ## Dossierpaspoort en controle
 

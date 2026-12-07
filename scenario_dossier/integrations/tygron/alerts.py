@@ -20,7 +20,7 @@ def _geometry(value: Any) -> dict[str, Any] | None:
         return None
     try:
         return value if has_wgs84_coordinates(value) else None
-    except (KeyError, TypeError):
+    except (KeyError, TypeError, IndexError):
         return None
 
 
@@ -44,7 +44,7 @@ def _warning_alert(component: str, item: dict[str, Any]) -> dict[str, Any] | Non
         "source": component,
     }
     # Een waarschuwing bij een maatregel krijgt de locatie van die maatregel.
-    return _with_location(alert, item.get("geometry") if item.get("type") == "Feature" else None)
+    return _with_location(alert, item.get("geometry"))
 
 
 def _panel_alert(panel: dict[str, Any]) -> dict[str, Any] | None:
@@ -62,6 +62,7 @@ def _panel_alert(panel: dict[str, Any]) -> dict[str, Any] | None:
         "source": "panels",
     }
 
-    if panel.get("type") == "Feature":
-        return _with_location(alert, panel.get("geometry"))
-    return _with_location(alert, props.get("point") or props.get("polygons"))
+    for candidate in (panel.get("geometry"), props.get("point"), props.get("polygons")):
+        if location := _geometry(candidate):
+            return _with_location(alert, location)
+    return alert

@@ -173,8 +173,18 @@ export function createSelectionPanel({onChange, onShowOnMap}) {
                 name.dataset.sourceContent = 'true';
                 const detail = document.createElement('small');
                 if (item.detail) detail.dataset.sourceContent = 'true';
-                detail.textContent = item.detail || (isOnMap(item) ? item.geometry_type : t('Niet op de kaart'));
+                // Measures en alerts horen op de kaart. Zonder bruikbare locatie zeggen we dat expliciet.
+                const noLocation = ['measures', 'alerts'].includes(component) && !isOnMap(item);
+                const noLocationText = t('Geen locatie: staat niet op de kaart');
+                detail.textContent = item.detail
+                    || (isOnMap(item) ? item.geometry_type : noLocation ? noLocationText : t('Niet op de kaart'));
                 copy.append(name, detail);
+                if (noLocation && item.detail) {
+                    const note = document.createElement('small');
+                    note.className = 'item-note';
+                    note.textContent = noLocationText;
+                    copy.append(note);
+                }
                 toggle.append(checkbox, copy);
                 row.append(toggle);
                 if (isOnMap(item)) {

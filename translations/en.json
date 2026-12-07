@@ -363,5 +363,6 @@
   "{name} selecteren": "Select {name}",
   "{selected} van {total} geselecteerd": "{selected} of {total} selected",
   "{selected} van {total} ruimtelijke objecten": "{selected} of {total} spatial objects",
-  "·": "·"
+  "·": "·",
+  "Geen locatie: staat niet op de kaart": "No location: not shown on the map"
 }
